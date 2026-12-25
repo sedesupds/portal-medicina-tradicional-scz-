@@ -153,7 +153,7 @@ export function AtlasPage() {
               <SantaCruzMap
                 activeRegionId={activeId}
                 onSelectRegion={(id) => selectRegion(id, true)}
-                defaultView="real"
+                defaultView="vector"
               />
             </div>
 

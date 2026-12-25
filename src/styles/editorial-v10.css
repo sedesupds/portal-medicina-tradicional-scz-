@@ -2488,8 +2488,37 @@
   letter-spacing: -0.02em;
 }
 
-.contact-leaflet-canvas.is-soft-osm .leaflet-tile-pane {
+.contact-map-stage.is-soft-osm .leaflet-tile-pane {
   filter: saturate(0.76) contrast(0.96) brightness(1.02);
+}
+
+.scz-leaflet-pin {
+  font-size: 0.68rem;
+}
+
+.scz-map-picker-mobile {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.scz-map-picker-mobile label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.scz-map-picker-mobile select {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .map-mini-btn.is-gps {

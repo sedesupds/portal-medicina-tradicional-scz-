@@ -283,10 +283,10 @@ export function HealthNetworksMap({
         </div>
       )}
 
-      <div className="contact-map-stage">
+      <div className={`contact-map-stage${layer === 'street' ? ' is-soft-osm' : ''}`}>
         <div
           ref={containerRef}
-          className={`contact-leaflet-canvas${layer === 'street' ? ' is-soft-osm' : ''}${compact ? ' is-compact' : ''}`}
+          className={compact ? 'contact-leaflet-canvas is-compact' : 'contact-leaflet-canvas'}
           aria-label="Mapa real de calles, relieve y satélite con las redes y centros de salud de Santa Cruz"
         />
         {tileIssue && (

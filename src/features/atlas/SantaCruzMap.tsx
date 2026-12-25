@@ -117,7 +117,7 @@ function computeRegionViewBox(regionId: AtlasRegionId): [number, number, number,
 export function SantaCruzMap({
   activeRegionId,
   onSelectRegion,
-  defaultView = 'real',
+  defaultView = 'vector',
 }: SantaCruzMapProps) {
   const [mapMode, setMapMode] = useState<'real' | 'vector'>(defaultView);
   const [hoveredProv, setHoveredProv] = useState<GeoProvince | null>(null);
@@ -202,15 +202,6 @@ export function SantaCruzMap({
         <div className="scz-mode-group" role="group" aria-label="Tipo de mapa">
           <button
             type="button"
-            className={`scz-mode-btn${mapMode === 'real' ? ' is-active' : ''}`}
-            aria-pressed={mapMode === 'real'}
-            onClick={() => setMapMode('real')}
-          >
-            <Layers size={13} aria-hidden="true" />
-            <span>Mapa real</span>
-          </button>
-          <button
-            type="button"
             className={`scz-mode-btn${mapMode === 'vector' ? ' is-active' : ''}`}
             aria-pressed={mapMode === 'vector'}
             onClick={() => setMapMode('vector')}
@@ -218,7 +209,41 @@ export function SantaCruzMap({
             <MapIcon size={13} aria-hidden="true" />
             <span>15 Prov.</span>
           </button>
+          <button
+            type="button"
+            className={`scz-mode-btn${mapMode === 'real' ? ' is-active' : ''}`}
+            aria-pressed={mapMode === 'real'}
+            onClick={() => setMapMode('real')}
+          >
+            <Layers size={13} aria-hidden="true" />
+            <span>Satélite</span>
+          </button>
         </div>
+      </div>
+
+      {/* Selector directo 1-toque ideal para celular */}
+      <div className="scz-map-picker-mobile">
+        <label htmlFor="scz-prov-select">Elegir provincia rápidamente</label>
+        <select
+          id="scz-prov-select"
+          value={selectedProvName ?? ''}
+          onChange={(e) => {
+            const name = e.target.value;
+            if (!name) {
+              setSelectedProvName(null);
+              return;
+            }
+            const info = PROVINCE_DIRECTORY[name];
+            if (info) handleSelectProvince(info.name, info.regionId);
+          }}
+        >
+          <option value="">Todas las 15 provincias de Santa Cruz</option>
+          {PROVINCE_LIST.map((info) => (
+            <option key={info.name} value={info.name}>
+              {info.name} — Capital: {info.capital}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Buscador real de provincias y municipios */}
@@ -233,7 +258,7 @@ export function SantaCruzMap({
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Busca tu municipio o provincia (ej. Roboré, Camiri, Montero, Vallegrande…)"
+            placeholder="O busca tu municipio (Roboré, Camiri, Montero…)"
           />
           {search && (
             <button

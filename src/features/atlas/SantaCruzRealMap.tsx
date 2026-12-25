@@ -50,10 +50,10 @@ const SCZ_OUTLINE_LATLNGS = (geoData.outline as Array<[number, number]>).map(
   ([lon, lat]) => [lat, lon] as [number, number],
 );
 const SCZ_BOUNDS = L.latLngBounds(SCZ_OUTLINE_LATLNGS);
-// Límite suave alrededor de Santa Cruz y departamentos vecinos para que nadie se pierda en otro país al arrastrar en móvil
+// Límite estricto alrededor del Departamento de Santa Cruz para que no se pierda hacia otros países
 const MAX_PAN_BOUNDS = L.latLngBounds(
-  [-21.8, -66.0],
-  [-12.4, -56.6],
+  [-21.0, -65.4],
+  [-12.9, -57.0],
 );
 
 export function SantaCruzRealMap({
@@ -77,12 +77,12 @@ export function SantaCruzRealMap({
     if (!el || mapRef.current) return;
 
     const map = L.map(el, {
-      center: [-17.45, -61.2],
-      zoom: 6,
+      center: [-17.2, -61.3],
+      zoom: 5,
       minZoom: 5,
       maxZoom: 16,
       maxBounds: MAX_PAN_BOUNDS,
-      maxBoundsViscosity: 0.85,
+      maxBoundsViscosity: 0.95,
       scrollWheelZoom: false,
       zoomControl: false,
     });
@@ -127,7 +127,12 @@ export function SantaCruzRealMap({
       .addTo(map);
 
     // Encuadre exacto de todo el departamento de Santa Cruz (funciona igual en iPhone, iPad y PC)
-    map.fitBounds(SCZ_BOUNDS, { padding: [14, 14] });
+    const frameDept = () => {
+      map.invalidateSize();
+      map.fitBounds(SCZ_BOUNDS, { padding: [10, 10] });
+    };
+    frameDept();
+    const rafId = requestAnimationFrame(frameDept);
 
     mapRef.current = map;
     const obs = new ResizeObserver(() => {
@@ -136,6 +141,7 @@ export function SantaCruzRealMap({
     obs.observe(el);
 
     return () => {
+      cancelAnimationFrame(rafId);
       obs.disconnect();
       map.remove();
       mapRef.current = null;
