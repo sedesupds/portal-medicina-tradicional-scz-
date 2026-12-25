@@ -1,0 +1,660 @@
+/* ==========================================================================
+   Editorial Pages v17 — Rediseño real "Antes y Después"
+   RUMETRAB (Estudio de las 12 Guías Reales Supabase)
+   Biblioteca (Sala de Lectura con Cubiertas Táctiles + Índice)
+   Comunidad (Sala de Proyección Cinematográfica + FAQ Editorial)
+   Cero !important · Propiedades lógicas · Fotografía real cruceña
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hero Editorial a Sangre con Fotografía Real (unificado para las 3 rutas)
+   -------------------------------------------------------------------------- */
+.ed17-page {
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+.ed17-hero {
+  position: relative;
+  min-block-size: clamp(20rem, 38vh, 27rem);
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  background: #132219;
+  color: #ffffff;
+  padding-block: clamp(2.8rem, 6vw, 4.5rem) clamp(2.4rem, 4.5vw, 3.6rem);
+}
+
+.ed17-hero-bg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+  transform: scale(1.03);
+}
+
+.ed17-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 22, 15, 0.48) 0%, rgba(10, 22, 15, 0.36) 35%, rgba(10, 22, 15, 0.82) 100%),
+    linear-gradient(95deg, rgba(10, 22, 15, 0.72) 0%, transparent 68%);
+}
+
+.ed17-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+}
+
+.ed17-hero-copy {
+  max-inline-size: 46rem;
+}
+
+.ed17-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #f6d57f;
+  margin-bottom: 0.65rem;
+}
+
+.ed17-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.25rem, 4.8vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.4);
+}
+
+.ed17-title em {
+  color: #f6d57f;
+  font-style: italic;
+}
+
+.ed17-lead {
+  margin: 0.85rem 0 0;
+  max-inline-size: 38rem;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ed17-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.ed17-metric-pill {
+  display: grid;
+  gap: 0.08rem;
+  padding: 0.7rem 1.05rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(12, 26, 18, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  min-inline-size: 7.4rem;
+}
+
+.ed17-metric-pill strong {
+  font-family: var(--font-editorial);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: #f6d57f;
+}
+
+.ed17-metric-pill span {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* --------------------------------------------------------------------------
+   2. RUMETRAB v17 — Estudio de las 12 Guías Reales + Ruta de 3 Pasos
+   -------------------------------------------------------------------------- */
+.ed17-band {
+  padding-block: clamp(2.6rem, 4.8vw, 4.2rem);
+}
+
+.ed17-band-paper {
+  background: var(--bg-subtle);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.ed17-journey-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: -2.1rem;
+  position: relative;
+  z-index: 4;
+}
+
+.ed17-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1.2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2.5px solid var(--brand-ochre);
+  box-shadow: 0 18px 40px -22px rgba(10, 60, 35, 0.28);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 200ms var(--ease-out);
+}
+
+.ed17-step-card:hover {
+  transform: translateY(-2px);
+}
+
+.ed17-step-num {
+  font-family: var(--font-editorial);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.ed17-step-card strong {
+  display: block;
+  font-size: 0.94rem;
+  margin-bottom: 0.16rem;
+}
+
+.ed17-step-card span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+
+/* Spotlight interactivo de la especialidad elegida */
+.ed17-spec-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 1.35rem;
+  align-items: stretch;
+  margin-block: 1.4rem 1.6rem;
+}
+
+.ed17-spot-main {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  border-radius: 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid var(--brand-ochre);
+  box-shadow: var(--shadow-md);
+}
+
+.ed17-spot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ed17-spot-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: var(--brand-deep);
+  color: #f6d57f;
+}
+
+.ed17-spot-main h3 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.ed17-spot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.ed17-spot-side {
+  display: grid;
+  align-content: space-between;
+  gap: 0.9rem;
+  padding: 1.35rem;
+  border-radius: 1.5rem;
+  background: var(--bg-mint);
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 20%, transparent);
+}
+
+.ed17-spot-side strong {
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  color: var(--brand-deep);
+}
+
+.ed17-spot-side p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--brand-deep);
+}
+
+/* Rejilla visual de las 12 especialidades reales de Supabase */
+.ed17-req-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: 0.8rem;
+}
+
+.ed17-req-tile {
+  appearance: none;
+  text-align: start;
+  display: grid;
+  gap: 0.38rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.ed17-req-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.ed17-req-tile.is-active {
+  background: var(--brand-deep);
+  border-color: var(--brand-ochre);
+  color: #ffffff;
+  box-shadow: 0 14px 32px -16px rgba(10, 60, 35, 0.45);
+}
+
+.ed17-req-tile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.ed17-req-tile-head span:first-child {
+  color: var(--brand-primary);
+}
+
+.ed17-req-tile.is-active .ed17-req-tile-head span:first-child {
+  color: #f6d57f;
+}
+
+.ed17-req-tile-head span:last-child {
+  color: var(--ink-muted);
+}
+
+.ed17-req-tile.is-active .ed17-req-tile-head span:last-child {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ed17-req-tile strong {
+  font-family: var(--font-editorial);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.24;
+}
+
+.ed17-req-tile small {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.ed17-req-tile.is-active small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   3. BIBLIOTECA v17 — Estantería de Cubiertas + Índice Editorial
+   -------------------------------------------------------------------------- */
+.ed17-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: -2rem;
+  position: relative;
+  z-index: 4;
+}
+
+.ed17-book-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.3rem 1.2rem 1.15rem;
+  border-radius: 0.35rem 1.15rem 1.15rem 0.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 6px solid var(--brand-primary);
+  box-shadow: 0 18px 36px -22px rgba(10, 60, 35, 0.32);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.ed17-book-cover.is-gold {
+  border-inline-start-color: var(--brand-ochre);
+}
+
+.ed17-book-cover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px -20px rgba(10, 60, 35, 0.36);
+}
+
+.ed17-book-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  text-transform: uppercase;
+}
+
+.ed17-book-cover h3 {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-editorial);
+  font-size: 1.22rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ed17-book-cover p {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.ed17-book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+/* Índice editorial limpio de PDFs */
+.ed17-archive-list {
+  display: grid;
+  border-radius: 1.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ed17-archive-row {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.3rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 160ms var(--ease-out);
+}
+
+.ed17-archive-row:last-child {
+  border-bottom: 0;
+}
+
+.ed17-archive-row:hover {
+  background: var(--bg-subtle);
+}
+
+.ed17-archive-code {
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--brand-primary);
+  text-align: center;
+  background: var(--bg-mint);
+  border-radius: 0.7rem;
+  padding: 0.35rem 0;
+}
+
+.ed17-archive-info h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.ed17-archive-info p {
+  margin: 0.16rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.ed17-archive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. COMUNIDAD v17 — Sala de Proyección Cinematográfica + FAQ Editorial
+   -------------------------------------------------------------------------- */
+.ed17-screening {
+  position: relative;
+  z-index: 4;
+  margin-top: -2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+  gap: 1.15rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border-radius: 1.65rem;
+  background: #14221a;
+  color: #ffffff;
+  border: 1px solid rgba(246, 213, 127, 0.28);
+  box-shadow: 0 28px 64px -26px rgba(10, 26, 17, 0.55);
+}
+
+.ed17-screen-stage {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  background: #0d1611;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  inline-size: 100%;
+}
+
+.ed17-screen-stage img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms var(--ease-out);
+}
+
+.ed17-screen-stage:hover img {
+  transform: scale(1.04);
+}
+
+.ed17-screen-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(10, 22, 15, 0.88) 100%);
+}
+
+.ed17-screen-play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  inline-size: 4.2rem;
+  block-size: 4.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f8e19f, #e5b94c);
+  color: #132219;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ed17-screen-caption {
+  position: absolute;
+  inset-inline: 1.15rem;
+  inset-block-end: 1rem;
+  text-align: start;
+  color: #ffffff;
+}
+
+.ed17-screen-caption span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #f6d57f;
+  text-transform: uppercase;
+}
+
+.ed17-screen-caption h3 {
+  margin: 0.22rem 0 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.ed17-playlist {
+  display: grid;
+  align-content: space-between;
+  gap: 0.65rem;
+}
+
+.ed17-playlist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #f6d57f;
+  text-transform: uppercase;
+  padding-inline: 0.25rem;
+}
+
+.ed17-playlist-item {
+  appearance: none;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.55rem;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.ed17-playlist-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ed17-playlist-item.is-active {
+  border-color: #f6d57f;
+  background: rgba(246, 213, 127, 0.16);
+}
+
+.ed17-playlist-item img {
+  inline-size: 4.9rem;
+  block-size: 3.1rem;
+  border-radius: 0.55rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ed17-playlist-item strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #ffffff;
+}
+
+.ed17-playlist-item small {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ed17-screen-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 1080px) {
+  .ed17-shelf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ed17-spec-spotlight,
+  .ed17-screening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ed17-journey-rail {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.1rem;
+  }
+
+  .ed17-shelf-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.1rem;
+  }
+
+  .ed17-screening {
+    margin-top: 1.1rem;
+  }
+
+  .ed17-archive-row {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .ed17-archive-actions {
+    grid-column: 1 / -1;
+  }
+}

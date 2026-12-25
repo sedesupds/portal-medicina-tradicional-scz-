@@ -6,6 +6,7 @@ import {
   Play,
   PlayCircle,
   Search,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { getSupabaseClient } from '../../lib/supabase';
@@ -111,15 +112,13 @@ const FALLBACK_SOURCES: NewsSourceRow[] = [
   },
   {
     id: 'ns-4',
-    name: 'SEDES Santa Cruz – Área de Medicina Tradicional',
+    name: 'Área de Medicina Tradicional – SEDES Santa Cruz',
     institution: 'SEDES Santa Cruz',
     source_kind: 'Noticia institucional',
     feed_url: 'https://sedes.santacruz.gob.bo/medicina-tradicional',
     category_default: 'Actividades institucionales',
   },
 ];
-
-// Preguntas frecuentes cargadas en vivo desde Supabase Realtime (respaldo faqs.json)
 
 function extractYouTubeId(url: string): string | null {
   try {
@@ -151,6 +150,7 @@ function dedupeVideos(rows: VideoRow[]): VideoRow[] {
 export default function ComunidadPage() {
   const { faqs: liveFaqs } = useLivePortalData();
   const [videos, setVideos] = useState<VideoRow[]>(FALLBACK_VIDEOS);
+  const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [sources, setSources] = useState<NewsSourceRow[]>(FALLBACK_SOURCES);
   const [activities, setActivities] = useState<ActivityRow[]>([]);
   const [notices, setNotices] = useState<NoticeRow[]>([]);
@@ -257,239 +257,176 @@ export default function ComunidadPage() {
     });
   }, [activeFaqs, faqCategory, faqQuery]);
 
-  const [featuredVideo, ...otherVideos] = videos;
-  const featuredYtId = featuredVideo ? extractYouTubeId(featuredVideo.video_url) : null;
+  const currentVideo = videos[activeVideoIdx] ?? videos[0];
+  const currentYtId = currentVideo ? extractYouTubeId(currentVideo.video_url) : null;
   const modalYtId = playingVideo ? extractYouTubeId(playingVideo.video_url) : null;
 
   return (
-    <div className="com-page">
-      {/* 1. CABECERA LUMINOSA */}
-      <section className="com-hero">
-        <div className="container com-hero-inner">
-          <span className="eyebrow">Comunidad y Educación Intercultural</span>
-          <h1 className="ap-section-title">
-            Saberes que dialogan <span>con la salud cruceña.</span>
-          </h1>
-          <p className="ap-section-sub">
-            Tutoriales audiovisuales oficiales, fuentes institucionales verificables y respuestas
-            claras sobre RUMETRAB, informes mensuales y normativa vigente.
-          </p>
-          <nav className="v16-jump-pills" aria-label="Ir a una sección de Comunidad">
-            <a href="#videos-title" className="v16-jump-pill">Videoteca ({videos.length})</a>
-            <a href="#fuentes-title" className="v16-jump-pill">Fuentes oficiales</a>
-            <a href="#faq-title" className="v16-jump-pill">Preguntas frecuentes ({activeFaqs.length})</a>
-          </nav>
+    <div className="ed17-page">
+      {/* 1. Hero a sangre con fotografía real del río Aguas Calientes en Roboré */}
+      <section className="ed17-hero" aria-labelledby="com-hero-title">
+        <img
+          src="/assets/images/editorial/robore-rio.webp"
+          alt=""
+          width={1400}
+          height={800}
+          className="ed17-hero-bg"
+          loading="eager"
+          decoding="async"
+        />
+        <div className="ed17-hero-scrim" aria-hidden="true" />
+        <div className="container ed17-hero-inner">
+          <div className="ed17-hero-copy">
+            <span className="ed17-eyebrow">
+              <Sparkles size={13} aria-hidden="true" />
+              Comunidad y Formación Intercultural
+            </span>
+            <h1 id="com-hero-title" className="ed17-title">
+              Saberes que dialogan
+              <br />
+              con la <em>salud cruceña.</em>
+            </h1>
+            <p className="ed17-lead">
+              Sala audiovisual de capacitación oficial, fuentes institucionales verificables y
+              respuestas rápidas sobre RUMETRAB, informes mensuales y normativa vigente.
+            </p>
+          </div>
+          <div className="ed17-hero-metrics">
+            <div className="ed17-metric-pill">
+              <strong>{videos.length}</strong>
+              <span>Tutoriales</span>
+            </div>
+            <div className="ed17-metric-pill">
+              <strong>{sources.length}</strong>
+              <span>Fuentes</span>
+            </div>
+            <div className="ed17-metric-pill">
+              <strong>{activeFaqs.length}</strong>
+              <span>Preguntas</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2. VIDEOTECA EDUCATIVA */}
-      <section className="container section-block" aria-labelledby="videos-title">
-        <div className="editorial-head">
-          <div>
-            <span className="eyebrow">Videoteca Oficial</span>
-            <h2 id="videos-title" className="editorial-title">
-              Tutoriales y capacitación
-            </h2>
-          </div>
-          <span className="contact-count-label">{videos.length} tutoriales disponibles</span>
-        </div>
-
-        {featuredVideo && (
-          <article className="com-featured-card">
+      {/* 2. Sala de Proyección Cinematográfica (Selector + Pantalla widescreen) */}
+      <section className="container" aria-labelledby="videos-title">
+        <h2 id="videos-title" className="sr-only">
+          Videoteca Oficial
+        </h2>
+        {currentVideo && (
+          <div className="ed17-screening">
             <button
               type="button"
-              className="com-featured-media"
-              onClick={() => setPlayingVideo(featuredVideo)}
-              aria-label={`Reproducir ${featuredVideo.title}`}
+              className="ed17-screen-stage"
+              aria-label={`Reproducir ${currentVideo.title}`}
+              onClick={() => setPlayingVideo(currentVideo)}
             >
-              {featuredYtId ? (
-                <img
-                  src={`https://i.ytimg.com/vi/${featuredYtId}/hqdefault.jpg`}
-                  alt={featuredVideo.title}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <img
-                  src="/assets/images/editorial/hero-botanical.webp"
-                  alt={featuredVideo.title}
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              <span className="com-play-badge" aria-hidden="true">
-                <Play size={22} fill="currentColor" />
+              <img
+                src={
+                  currentYtId
+                    ? `https://i.ytimg.com/vi/${currentYtId}/hqdefault.jpg`
+                    : '/assets/images/editorial/hero-botanical.webp'
+                }
+                alt={currentVideo.title}
+                loading="eager"
+                decoding="async"
+              />
+              <div className="ed17-screen-scrim" aria-hidden="true" />
+              <span className="ed17-screen-play" aria-hidden="true">
+                <Play size={26} fill="currentColor" />
               </span>
+              <div className="ed17-screen-caption">
+                <span>
+                  {currentVideo.category || 'Capacitación'} · {currentVideo.platform || 'YouTube'}
+                </span>
+                <h3>{currentVideo.title}</h3>
+              </div>
             </button>
 
-            <div className="com-featured-body">
-              <span className="plate-tag">
-                {featuredVideo.category || 'Capacitación'} · {featuredVideo.platform || 'YouTube'}
-              </span>
-              <h3>{featuredVideo.title}</h3>
-              <p>
-                {featuredVideo.description &&
-                featuredVideo.description.trim().toLowerCase() !==
-                  featuredVideo.title.trim().toLowerCase()
-                  ? featuredVideo.description
-                  : 'Material audiovisual oficial del Área de Medicina Tradicional – SEDES Santa Cruz.'}
-              </p>
-              <div className="com-featured-actions">
+            <div className="ed17-playlist">
+              <div className="ed17-playlist-head">
+                <span>Lista de capacitación</span>
+                <span>
+                  0{activeVideoIdx + 1} / 0{videos.length}
+                </span>
+              </div>
+
+              {videos.map((vid, idx) => {
+                const yt = extractYouTubeId(vid.video_url);
+                const active = idx === activeVideoIdx;
+                return (
+                  <button
+                    key={vid.id}
+                    type="button"
+                    className={`ed17-playlist-item${active ? ' is-active' : ''}`}
+                    onClick={() => setActiveVideoIdx(idx)}
+                  >
+                    <img
+                      src={
+                        yt
+                          ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`
+                          : '/assets/images/editorial/atlas-chiquitania.webp'
+                      }
+                      alt=""
+                      loading="lazy"
+                    />
+                    <div>
+                      <strong>{vid.title}</strong>
+                      <small>{vid.category || 'Tutorial oficial'}</small>
+                    </div>
+                  </button>
+                );
+              })}
+
+              <div className="ed17-screen-cta-row">
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  onClick={() => setPlayingVideo(featuredVideo)}
+                  className="v15-btn-gold"
+                  onClick={() => setPlayingVideo(currentVideo)}
                 >
-                  <PlayCircle size={16} aria-hidden="true" />
-                  <span>Reproducir aquí</span>
+                  <PlayCircle size={15} aria-hidden="true" />
+                  <span>Ver tutorial ahora</span>
                 </button>
                 <a
-                  href={featuredVideo.video_url}
+                  href={currentVideo.video_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-secondary"
+                  className="ajx-btn-glass"
+                  style={{ textDecoration: 'none' }}
                 >
-                  <span>Abrir en YouTube</span>
-                  <ExternalLink size={14} aria-hidden="true" />
+                  <span>YouTube</span>
+                  <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </div>
             </div>
-          </article>
-        )}
-
-        {otherVideos.length > 0 && (
-          <div className="com-videos-grid">
-            {otherVideos.map((vid) => {
-              const yt = extractYouTubeId(vid.video_url);
-              return (
-                <article key={vid.id} className="com-video-card">
-                  <button
-                    type="button"
-                    className="com-video-thumb"
-                    onClick={() => setPlayingVideo(vid)}
-                    aria-label={`Reproducir ${vid.title}`}
-                  >
-                    {yt ? (
-                      <img
-                        src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`}
-                        alt={vid.title}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <img
-                        src="/assets/images/editorial/atlas-chiquitania.webp"
-                        alt={vid.title}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                    <span className="com-play-sm" aria-hidden="true">
-                      <Play size={16} fill="currentColor" />
-                    </span>
-                  </button>
-                  <div className="com-video-body">
-                    <span className="com-video-meta">
-                      {vid.category || 'Tutorial'} · {vid.published_date || 'Oficial'}
-                    </span>
-                    <h3>{vid.title}</h3>
-                    <div className="com-video-actions">
-                      <button
-                        type="button"
-                        className="map-mini-btn"
-                        onClick={() => setPlayingVideo(vid)}
-                      >
-                        <Play size={12} aria-hidden="true" />
-                        <span>Reproducir</span>
-                      </button>
-                      <a
-                        href={vid.video_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="map-mini-btn"
-                      >
-                        <span>YouTube</span>
-                        <ExternalLink size={11} aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
           </div>
         )}
       </section>
 
-      {/* 2B. ACTIVIDADES Y AVISOS DINÁMICOS DEL ÁREA (desde Supabase) */}
+      {/* Actividades o avisos dinámicos si existen en Supabase */}
       {(activities.length > 0 || notices.length > 0) && (
-        <section className="container section-block" aria-labelledby="actividades-title">
+        <section className="container ed17-band" aria-labelledby="actividades-title">
           {activities.length > 0 && (
             <div style={{ marginBottom: notices.length > 0 ? 'var(--space-6)' : 0 }}>
-              <div className="editorial-head">
-                <div>
-                  <span className="eyebrow">Gestión en territorio</span>
-                  <h2 id="actividades-title" className="editorial-title">
-                    Actividades del Área
-                  </h2>
-                </div>
-              </div>
+              <span className="v10-kicker">Gestión en territorio</span>
+              <h2 id="actividades-title" className="v10-serif-h2">
+                Actividades del <em>Área</em>
+              </h2>
               <div className="com-videos-grid">
                 {activities.map((act) => (
                   <article key={act.id} className="com-video-card">
                     {act.cover_image_url && (
                       <div className="com-video-thumb">
-                        <img
-                          src={act.cover_image_url}
-                          alt={act.title}
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        <img src={act.cover_image_url} alt={act.title} loading="lazy" />
                       </div>
                     )}
                     <div className="com-video-body">
                       <span className="com-video-meta">
                         {act.activity_type || 'Actividad'} · {act.activity_date || 'SEDES SCZ'}
-                        {act.location ? ` · ${act.location}` : ''}
                       </span>
                       <h3>{act.title}</h3>
-                      {act.summary && (
-                        <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
-                          {act.summary}
-                        </p>
-                      )}
+                      {act.summary && <p>{act.summary}</p>}
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {notices.length > 0 && (
-            <div>
-              <div className="editorial-head">
-                <div>
-                  <span className="eyebrow">Publicaciones recientes</span>
-                  <h2 id={activities.length > 0 ? 'avisos-title' : 'actividades-title'} className="editorial-title">
-                    Avisos y comunicados
-                  </h2>
-                </div>
-              </div>
-              <div className="com-sources-grid">
-                {notices.map((n) => (
-                  <article key={n.id} className="com-source-card">
-                    <span className="plate-tag">{n.type}</span>
-                    <h3>{n.title}</h3>
-                    {n.summary && <p>{n.summary}</p>}
-                    {n.url && (
-                      <a
-                        href={n.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ap-species-more"
-                      >
-                        Ver enlace <ExternalLink size={12} aria-hidden="true" />
-                      </a>
-                    )}
                   </article>
                 ))}
               </div>
@@ -498,16 +435,14 @@ export default function ComunidadPage() {
         </section>
       )}
 
-      {/* 3. FUENTES OFICIALES Y ACTUALIZACIONES */}
-      <section className="ap-band ap-band-subtle" aria-labelledby="fuentes-title">
+      {/* 3. Fuentes verificables */}
+      <section className="ed17-band ed17-band-paper" aria-labelledby="fuentes-title">
         <div className="container">
-          <div className="editorial-head">
-            <div>
-              <span className="eyebrow">Fuentes Verificables</span>
-              <h2 id="fuentes-title" className="editorial-title">
-                Comunicados y publicaciones
-              </h2>
-            </div>
+          <div className="v10-section-head">
+            <span className="v10-kicker">Fuentes verificables</span>
+            <h2 id="fuentes-title" className="v10-serif-h2">
+              Comunicados y <em>publicaciones</em>
+            </h2>
           </div>
 
           <div className="com-sources-grid">
@@ -517,7 +452,7 @@ export default function ComunidadPage() {
                 href={src.feed_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="com-source-card"
+                className="com-source-card v16-gold-card"
               >
                 <div className="com-source-top">
                   <span className="plate-tag">{src.source_kind}</span>
@@ -534,16 +469,16 @@ export default function ComunidadPage() {
         </div>
       </section>
 
-      {/* 4. PREGUNTAS FRECUENTES (ACORDEÓN NATIVO <details>) */}
-      <section className="container section-block" aria-labelledby="faq-title">
+      {/* 4. Preguntas frecuentes editoriales con búsqueda instantánea */}
+      <section className="container ed17-band" aria-labelledby="faq-title">
         <div className="com-faq-layout">
           <div className="com-faq-head">
-            <span className="eyebrow">Orientación Normativa</span>
-            <h2 id="faq-title" className="editorial-title">
-              Preguntas frecuentes
+            <span className="v10-kicker">Orientación normativa</span>
+            <h2 id="faq-title" className="v10-serif-h2">
+              Preguntas <em>frecuentes</em>
             </h2>
             <p className="ap-section-sub">
-              Respuestas verificadas según la Ley N.º 459, el D.S. N.º 2436 y la normativa del
+              Respuestas claras basadas en la Ley N.º 459, el D.S. N.º 2436 y la normativa del
               Ministerio de Salud y Deportes.
             </p>
             <div className="v16-faq-search">

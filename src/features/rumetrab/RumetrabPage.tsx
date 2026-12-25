@@ -1,26 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   Award,
   CheckCircle2,
   CheckSquare,
   Download,
-  ExternalLink,
+  Eye,
   FilePenLine,
-  FileText,
-  Leaf,
   Printer,
   ShieldCheck,
   Sparkles,
   Square,
-  Users,
+  X,
 } from 'lucide-react';
+import {
+  REQUIREMENT_FAMILIES,
+  SUPABASE_REQUIREMENTS_SNAPSHOT,
+  classifyRequirementFamily,
+  cleanReqTitle,
+  extractReqCode,
+  type OfficialRequirementDoc,
+  type RequirementFamily,
+} from '../../data/officialRequirements';
 import { getSupabaseClient } from '../../lib/supabase';
 import { subscribeRealtimeTable } from '../../lib/realtimeCms';
 import { LOCAL_OFFICIAL_FORMS } from '../pdf/types';
 
-interface DocItem {
+interface RawSupabaseDoc {
   id: string;
   title: string;
   category: string;
@@ -33,52 +39,11 @@ interface DocItem {
 const CHECKLIST_ITEMS = [
   'Fotocopia de Cédula de Identidad vigente (anverso y reverso).',
   'Formulario oficial de Registro RUMETRAB llenado con tinta azul o desde el Editor PDF.',
-  'Fotografías tamaño carnet fondo rojo o azul (según categoría vigente).',
+  'Fotografías tamaño carnet fondo rojo o azul (según tu guía de especialidad).',
   'Aval o respaldo de organización, comunidad, autoridad indígena originaria o comité local.',
   'Experiencia verificable y reseña de saberes, plantas o prácticas ejercidas.',
-  'Documentación adicional específica según categoría (revisa la guía normativa abajo).',
+  'Documentación adicional indicada en la guía PDF oficial de tu especialidad (03 → 14).',
 ];
-
-const CATEGORIES_GUIDE = [
-  {
-    id: 'medico',
-    label: 'Médico/a Tradicional',
-    icon: Leaf,
-    summary:
-      'Quienes diagnostican y tratan mediante saberes ancestrales, plantas medicinales y prácticas transmitidas por generaciones en su comunidad.',
-    highlight: 'Ley N.º 459, Art. 4 · Atención respetuosa e intercultural en la red pública.',
-  },
-  {
-    id: 'partera',
-    label: 'Partera / Partero',
-    icon: Users,
-    summary:
-      'Acompañan el embarazo, parto y posparto con conocimiento ancestral, articulando referencia oportuna con establecimientos de salud.',
-    highlight: 'R.M. N.º 0070/2024 · Adecuación cultural intercultural del parto.',
-  },
-  {
-    id: 'naturista',
-    label: 'Naturista',
-    icon: Sparkles,
-    summary:
-      'Especialistas en preparados, baños, infusiones y terapias naturales basadas en flora medicinal y recursos biológicos nativos.',
-    highlight: 'D.S. N.º 2436 · Registro y trazabilidad de consultorios y herboristerías.',
-  },
-  {
-    id: 'guia',
-    label: 'Guía espiritual / Ipaye',
-    icon: ShieldCheck,
-    summary:
-      'Autoridades terapéuticas y espirituales reconocidas por sus naciones indígena originario campesinas para el equilibrio integral.',
-    highlight: 'Ley N.º 459 · Reconocimiento y protección del saber colectivo.',
-  },
-] as const;
-
-const LOCAL_FALLBACK_COMPENDIUM = {
-  title: 'Compendio Técnico: Marco Normativo (CPE, Ley N.º 459, D.S. N.º 2436 y RUMETRAB)',
-  url: '/assets/pdfs/ficha_normativa_ley459_ds2436_rumetrab.pdf',
-  size: '140 KB',
-};
 
 function formatMb(bytes: number): string {
   if (!bytes) return '';
@@ -94,9 +59,15 @@ export function RumetrabPage() {
       return {};
     }
   });
-  const [activeCatId, setActiveCatId] = useState<string>('medico');
-  const [requisitos, setRequisitos] = useState<DocItem[]>([]);
-  const [loadingDocs, setLoadingDocs] = useState(true);
+  const [requisitos, setRequisitos] = useState<OfficialRequirementDoc[]>(
+    SUPABASE_REQUIREMENTS_SNAPSHOT,
+  );
+  const [familyFilter, setFamilyFilter] = useState<'todas' | RequirementFamily>('todas');
+  const [selectedId, setSelectedId] = useState<string>(SUPABASE_REQUIREMENTS_SNAPSHOT[7].id); // 10 Partera o Partero
+  const [previewDoc, setPreviewDoc] = useState<OfficialRequirementDoc | null>(null);
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const previewTitleId = useId();
 
   useEffect(() => {
     try {
@@ -107,11 +78,15 @@ export function RumetrabPage() {
   }, [checked]);
 
   useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    if (previewDoc && !d.open) d.showModal();
+    else if (!previewDoc && d.open) d.close();
+  }, [previewDoc]);
+
+  useEffect(() => {
     const supabase = getSupabaseClient();
-    if (!supabase) {
-      setLoadingDocs(false);
-      return;
-    }
+    if (!supabase) return;
     let active = true;
     const loadReqs = () => {
       supabase
@@ -121,8 +96,26 @@ export function RumetrabPage() {
         .eq('category', 'REQUISITOS')
         .order('title', { ascending: true })
         .then(({ data }) => {
-          if (active && data) setRequisitos(data as DocItem[]);
-          if (active) setLoadingDocs(false);
+          if (!active || !data || data.length === 0) return;
+          const mapped: OfficialRequirementDoc[] = (data as RawSupabaseDoc[])
+            .filter((d) => Boolean(d.public_url))
+            .map((d, idx) => {
+              const cls = classifyRequirementFamily(d.title);
+              return {
+                id: d.id,
+                code: extractReqCode(d.title, idx),
+                title: d.title,
+                shortTitle: cleanReqTitle(d.title),
+                family: cls.family,
+                familyLabel: cls.familyLabel,
+                category: d.category,
+                public_url: d.public_url as string,
+                file_size: d.file_size,
+                form_template_code: d.form_template_code,
+                is_editable_form: d.is_editable_form,
+              };
+            });
+          if (mapped.length > 0) setRequisitos(mapped);
         });
     };
     loadReqs();
@@ -133,72 +126,224 @@ export function RumetrabPage() {
     };
   }, []);
 
+  const visibleReqs = useMemo(
+    () =>
+      familyFilter === 'todas'
+        ? requisitos
+        : requisitos.filter((r) => r.family === familyFilter),
+    [requisitos, familyFilter],
+  );
+
+  const spotlight = useMemo(
+    () =>
+      visibleReqs.find((r) => r.id === selectedId) ??
+      visibleReqs[0] ??
+      requisitos[0],
+    [visibleReqs, requisitos, selectedId],
+  );
+
   const doneCount = Object.values(checked).filter(Boolean).length;
   const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
   const allReady = doneCount === CHECKLIST_ITEMS.length;
-  const activeCat = CATEGORIES_GUIDE.find((c) => c.id === activeCatId) ?? CATEGORIES_GUIDE[0];
 
   return (
-    <div className="module-page">
-      <section className="page-intro">
-        <div className="container page-intro-inner">
-          <span className="eyebrow">Trámites gratuitos · Ley N.º 459 y D.S. N.º 2436</span>
-          <h1 className="page-title">
-            Requisitos y Registro <em>RUMETRAB</em>
-          </h1>
-          <p className="section-lead">
-            Revisa tu hoja de control imprimible, elige tu categoría, llena el formulario oficial
-            desde el Editor PDF y descarga tus documentos de respaldo — sin cobros ni intermediarios.
-          </p>
-        </div>
-      </section>
+    <div className="ed17-page">
+      {/* 1. Hero a sangre con fotografía real de oficio cruceño */}
+      <section className="ed17-hero" aria-labelledby="rum-hero-title">
+        <img
+          src="/assets/images/cultura/chiquitano-tejido-real.webp"
+          alt=""
+          width={1400}
+          height={800}
+          className="ed17-hero-bg"
+          loading="eager"
+          decoding="async"
+        />
+        <div className="ed17-hero-scrim" aria-hidden="true" />
+        <div className="container ed17-hero-inner">
+          <div className="ed17-hero-copy">
+            <span className="ed17-eyebrow">
+              <Sparkles size={13} aria-hidden="true" />
+              Trámite oficial gratuito · Ley N.º 459 y D.S. N.º 2436
+            </span>
+            <h1 id="rum-hero-title" className="ed17-title">
+              Tu registro <em>RUMETRAB</em>,
+              <br />
+              paso a paso.
+            </h1>
+            <p className="ed17-lead">
+              Accede directamente a las 12 guías oficiales de tu repositorio institucional (del 03
+              Amawt&apos;a al 14 Registro en el Libro del SEDES), previsualízalas sin salir de la
+              página y prepara tu carpeta gratis.
+            </p>
+          </div>
 
-      {/* Selector rápido de las 4 categorías reconocidas */}
-      <section className="container v16-rum-guide-wrap" aria-label="Categorías de registro RUMETRAB">
-        <div className="v16-cat-tabs" role="tablist" aria-label="Elegir especialidad">
-          {CATEGORIES_GUIDE.map((cat) => {
-            const Icon = cat.icon;
-            const active = cat.id === activeCatId;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className={`v16-cat-tab${active ? ' is-active' : ''}`}
-                onClick={() => setActiveCatId(cat.id)}
-              >
-                <Icon size={16} aria-hidden="true" />
-                <span>{cat.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="v16-cat-panel" role="tabpanel">
-          <div>
-            <span className="v10-kicker-sm">Orientación por categoría</span>
-            <h2>{activeCat.label}</h2>
-            <p>{activeCat.summary}</p>
-            <div className="v16-cat-highlight">
-              <ShieldCheck size={14} aria-hidden="true" />
-              <span>{activeCat.highlight}</span>
+          <div className="ed17-hero-metrics" aria-label="Resumen RUMETRAB">
+            <div className="ed17-metric-pill">
+              <strong>{requisitos.length}</strong>
+              <span>Guías oficiales</span>
+            </div>
+            <div className="ed17-metric-pill">
+              <strong>{LOCAL_OFFICIAL_FORMS.length}</strong>
+              <span>Formularios PDF</span>
+            </div>
+            <div className="ed17-metric-pill">
+              <strong>0 Bs.</strong>
+              <span>Sin cobros</span>
             </div>
           </div>
-          <Link to="/editor-pdf?form=PDF-USR-72679-DF8" className="v10-btn-emerald">
-            <FilePenLine size={16} aria-hidden="true" />
-            <span>Llenar formulario RUMETRAB</span>
-          </Link>
         </div>
       </section>
 
-      <section className="section-block">
+      {/* 2. Barra flotante de 3 pasos */}
+      <div className="container">
+        <nav className="ed17-journey-rail" aria-label="Ruta del trámite RUMETRAB">
+          <a href="#rum-especialidades" className="ed17-step-card">
+            <span className="ed17-step-num">01</span>
+            <div>
+              <strong>Elige tu especialidad</strong>
+              <span>Abre la guía exacta (03 → 14) según tu saber y categoría.</span>
+            </div>
+          </a>
+          <a href="#rum-checklist" className="ed17-step-card">
+            <span className="ed17-step-num">02</span>
+            <div>
+              <strong>Marca tu carpeta</strong>
+              <span>Revisa los 6 requisitos clave e imprime tu lista de control.</span>
+            </div>
+          </a>
+          <Link to="/editor-pdf?form=PDF-USR-72679-DF8" className="ed17-step-card">
+            <span className="ed17-step-num">03</span>
+            <div>
+              <strong>Llena y descarga el PDF</strong>
+              <span>Completa el formulario RUMETRAB con foto y firma en tinta azul.</span>
+            </div>
+          </Link>
+        </nav>
+      </div>
+
+      {/* 3. Estudio interactivo de las 12 Guías Reales de Supabase */}
+      <section id="rum-especialidades" className="ed17-band" aria-labelledby="rum-spec-title">
+        <div className="container">
+          <div className="v10-split-head is-align-end">
+            <div>
+              <span className="v10-kicker">Guías oficiales del repositorio · 03 → 14</span>
+              <h2 id="rum-spec-title" className="v10-serif-h2">
+                Elige tu <em>especialidad</em>
+              </h2>
+            </div>
+            <span className="herb-count">
+              Mostrando <strong>{visibleReqs.length}</strong> de {requisitos.length} guías reales
+            </span>
+          </div>
+
+          <div className="herb-cat-pills" role="group" aria-label="Filtrar especialidades" style={{ paddingInline: 0 }}>
+            {REQUIREMENT_FAMILIES.map((fam) => {
+              const active = familyFilter === fam.id;
+              return (
+                <button
+                  key={fam.id}
+                  type="button"
+                  className={`herb-cat-pill${active ? ' is-active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => setFamilyFilter(fam.id)}
+                >
+                  {fam.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Spotlight destacado de la guía seleccionada */}
+          {spotlight && (
+            <div className="ed17-spec-spotlight" aria-live="polite">
+              <div className="ed17-spot-main">
+                <div className="ed17-spot-top">
+                  <span className="ed17-spot-code">GUÍA OFICIAL {spotlight.code}</span>
+                  <span className="doc-size-badge" data-heavy={spotlight.file_size > 3_500_000}>
+                    {spotlight.familyLabel} · {formatMb(spotlight.file_size)}
+                  </span>
+                </div>
+                <h3>{spotlight.shortTitle}</h3>
+                <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: 'var(--text-sm)' }}>
+                  Documento oficial vigente: <strong>{spotlight.title}</strong>. Puedes leer los
+                  requisitos directamente aquí antes de descargar o pasar al Editor PDF.
+                </p>
+                <div className="ed17-spot-actions">
+                  <button
+                    type="button"
+                    className="v10-btn-emerald"
+                    onClick={() => setPreviewDoc(spotlight)}
+                  >
+                    <Eye size={16} aria-hidden="true" />
+                    <span>Ver requisitos aquí</span>
+                  </button>
+                  <a
+                    href={spotlight.public_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v10-btn-porcelain"
+                  >
+                    <Download size={15} aria-hidden="true" />
+                    <span>Descargar PDF ({formatMb(spotlight.file_size)})</span>
+                  </a>
+                </div>
+              </div>
+
+              <aside className="ed17-spot-side">
+                <div>
+                  <span className="v10-kicker-sm">
+                    <ShieldCheck size={13} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4 }} />
+                    Siguiente paso recomendado
+                  </span>
+                  <strong style={{ display: 'block', marginTop: '0.35rem' }}>
+                    Prepara tu formulario oficial
+                  </strong>
+                  <p style={{ marginTop: '0.35rem' }}>
+                    Usa el Editor PDF gratuito para llenar el Formulario de Registro RUMETRAB
+                    (Matriz) respetando los espacios y añadiendo tu foto y firma.
+                  </p>
+                </div>
+                <Link to="/editor-pdf?form=PDF-USR-72679-DF8" className="v10-btn-emerald">
+                  <FilePenLine size={15} aria-hidden="true" />
+                  <span>Abrir Editor PDF</span>
+                </Link>
+              </aside>
+            </div>
+          )}
+
+          {/* Rejilla táctil de las 12 especialidades reales */}
+          <div className="ed17-req-grid">
+            {visibleReqs.map((doc) => {
+              const active = spotlight?.id === doc.id;
+              return (
+                <button
+                  key={doc.id}
+                  type="button"
+                  className={`ed17-req-tile${active ? ' is-active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => setSelectedId(doc.id)}
+                >
+                  <div className="ed17-req-tile-head">
+                    <span>GUÍA {doc.code}</span>
+                    <span>{formatMb(doc.file_size)}</span>
+                  </div>
+                  <strong>{doc.shortTitle}</strong>
+                  <small>{doc.familyLabel}</small>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Lista de control imprimible + 3 Formularios Editables */}
+      <section id="rum-checklist" className="ed17-band ed17-band-paper">
         <div className="container rum-grid">
-          {/* Hoja de control interactiva imprimible con @media print */}
           <div className="surface-card rum-card v16-gold-card">
             <div className="rum-card-head">
               <div>
-                <span className="eyebrow">Paso 01 · Preparación</span>
+                <span className="eyebrow">Paso 02 · Carpeta completa</span>
                 <h2 style={{ fontSize: 'var(--text-xl)', marginTop: '0.2rem' }}>
                   Lista de control ({doneCount}/{CHECKLIST_ITEMS.length})
                 </h2>
@@ -223,7 +368,7 @@ export function RumetrabPage() {
             {allReady && (
               <div className="v16-ready-banner" role="status">
                 <Award size={18} aria-hidden="true" />
-                <span>¡Tu carpeta está lista! Solo imprime tu formulario y preséntalo en tu red o en SEDES Santa Cruz.</span>
+                <span>¡Tu carpeta está lista para presentar en SEDES Santa Cruz o tu red de salud!</span>
               </div>
             )}
 
@@ -251,13 +396,12 @@ export function RumetrabPage() {
             </ul>
           </div>
 
-          {/* Acceso directo a formularios editables */}
           <div className="surface-card rum-card v16-gold-card">
-            <span className="eyebrow">Paso 02 · Formularios oficiales</span>
+            <span className="eyebrow">Paso 03 · Formularios oficiales</span>
             <h2 style={{ fontSize: 'var(--text-xl)' }}>Llena en línea y descarga listo</h2>
             <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)' }}>
               Todos los formularios abren con sus campos exactos, opción de fotografía o firma en
-              tinta azul y descarga directa en PDF.
+              tinta azul y descarga directa.
             </p>
             <div className="rum-forms-list">
               {LOCAL_OFFICIAL_FORMS.map((form) => (
@@ -286,104 +430,57 @@ export function RumetrabPage() {
         </div>
       </section>
 
-      <section className="section-block foundation-band">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Paso 03 · Guías y respaldo</span>
-            <h2 className="section-title">
-              Requisitos oficiales en PDF{' '}
-              {requisitos.length > 0 ? `(${requisitos.length})` : ''}
-            </h2>
-            <p className="section-lead">
-              Descarga la normativa de respaldo y las guías oficiales publicadas por el SEDES Santa
-              Cruz y el Ministerio de Salud y Deportes.
-            </p>
+      {/* Visor nativo <dialog> de la guía PDF oficial */}
+      <dialog
+        ref={dialogRef}
+        className="plate-dialog"
+        style={{ width: 'min(96dvw, 68rem)' }}
+        aria-labelledby={previewTitleId}
+        onClose={() => setPreviewDoc(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setPreviewDoc(null);
+        }}
+      >
+        {previewDoc && (
+          <div>
+            <div className="app-dialog-header">
+              <div>
+                <span className="eyebrow">
+                  GUÍA {previewDoc.code} · {previewDoc.familyLabel}
+                </span>
+                <h2 id={previewTitleId} style={{ fontSize: 'var(--text-lg)' }}>
+                  {previewDoc.title}
+                </h2>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <a
+                  href={previewDoc.public_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>Abrir / Descargar</span>
+                </a>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Cerrar vista previa"
+                  onClick={() => setPreviewDoc(null)}
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <iframe
+              src={previewDoc.public_url}
+              title={previewDoc.title}
+              sandbox="allow-scripts allow-same-origin"
+              style={{ width: '100%', height: '74dvh', border: 0, background: '#e5e5e5' }}
+            />
           </div>
-
-          {loadingDocs ? (
-            <p style={{ color: 'var(--ink-secondary)' }}>Cargando guías oficiales…</p>
-          ) : requisitos.length === 0 ? (
-            <div className="docs-grid">
-              <article className="surface-card doc-card v16-gold-card">
-                <div className="doc-card-top">
-                  <FileText size={20} aria-hidden="true" style={{ color: 'var(--brand-primary)' }} />
-                  <span className="doc-size-badge">{LOCAL_FALLBACK_COMPENDIUM.size}</span>
-                </div>
-                <h3>{LOCAL_FALLBACK_COMPENDIUM.title}</h3>
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)', margin: 0 }}>
-                  Documento listo para consulta y descarga directa con el resumen legal de RUMETRAB.
-                </p>
-                <div className="doc-card-actions">
-                  <a
-                    href={LOCAL_FALLBACK_COMPENDIUM.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary"
-                  >
-                    <Download size={15} aria-hidden="true" />
-                    <span>Descargar PDF</span>
-                  </a>
-                </div>
-              </article>
-
-              <article className="surface-card doc-card v16-gold-card">
-                <div className="doc-card-top">
-                  <ShieldCheck size={20} aria-hidden="true" style={{ color: 'var(--brand-primary)' }} />
-                  <span className="plate-tag">Oficial</span>
-                </div>
-                <h3>Guías y comunicados del Ministerio de Salud y Deportes</h3>
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)', margin: 0 }}>
-                  Consulta el repositorio nacional de la Dirección General de Medicina Tradicional.
-                </p>
-                <div className="doc-card-actions">
-                  <a
-                    href="https://www.minsalud.gob.bo/component/jdownloads/category/35-direccion-de-medicina-tradicional?Itemid=465"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-secondary"
-                  >
-                    <span>Abrir repositorio</span>
-                    <ExternalLink size={14} aria-hidden="true" />
-                  </a>
-                  <Link to="/contacto" className="btn btn-ghost">
-                    <span>Pedir orientación</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </div>
-          ) : (
-            <div className="docs-grid">
-              {requisitos.map((doc) => (
-                <article key={doc.id} className="surface-card doc-card v16-gold-card">
-                  <div className="doc-card-top">
-                    <FileText size={20} aria-hidden="true" style={{ color: 'var(--brand-primary)' }} />
-                    {doc.file_size > 0 && (
-                      <span className="doc-size-badge" data-heavy={doc.file_size > 3_500_000}>
-                        {formatMb(doc.file_size)}
-                      </span>
-                    )}
-                  </div>
-                  <h3>{doc.title}</h3>
-                  <div className="doc-card-actions">
-                    {doc.public_url && (
-                      <a
-                        href={doc.public_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-secondary"
-                      >
-                        <Download size={15} aria-hidden="true" />
-                        <span>Descargar PDF</span>
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+        )}
+      </dialog>
     </div>
   );
 }
