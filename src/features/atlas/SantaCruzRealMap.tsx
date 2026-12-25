@@ -46,6 +46,15 @@ const REGION_COLORS: Record<AtlasRegionId, string> = {
 };
 
 const PROVINCES = geoData.provinces as GeoProvince[];
+const SCZ_OUTLINE_LATLNGS = (geoData.outline as Array<[number, number]>).map(
+  ([lon, lat]) => [lat, lon] as [number, number],
+);
+const SCZ_BOUNDS = L.latLngBounds(SCZ_OUTLINE_LATLNGS);
+// Límite suave alrededor de Santa Cruz y departamentos vecinos para que nadie se pierda en otro país al arrastrar en móvil
+const MAX_PAN_BOUNDS = L.latLngBounds(
+  [-21.8, -66.0],
+  [-12.4, -56.6],
+);
 
 export function SantaCruzRealMap({
   activeRegionId,
@@ -72,6 +81,8 @@ export function SantaCruzRealMap({
       zoom: 6,
       minZoom: 5,
       maxZoom: 16,
+      maxBounds: MAX_PAN_BOUNDS,
+      maxBoundsViscosity: 0.85,
       scrollWheelZoom: false,
       zoomControl: false,
     });
@@ -104,7 +115,7 @@ export function SantaCruzRealMap({
       polyMap.set(prov.name, poly);
     }
 
-    // Marcadores de capitales departamental y provinciales clave
+    // Capital departamental
     L.circleMarker([-17.783, -63.182], {
       radius: 7,
       fillColor: '#c4962c',
@@ -115,8 +126,13 @@ export function SantaCruzRealMap({
       .bindTooltip('Santa Cruz de la Sierra (Capital)', { direction: 'top' })
       .addTo(map);
 
+    // Encuadre exacto de todo el departamento de Santa Cruz (funciona igual en iPhone, iPad y PC)
+    map.fitBounds(SCZ_BOUNDS, { padding: [14, 14] });
+
     mapRef.current = map;
-    const obs = new ResizeObserver(() => map.invalidateSize());
+    const obs = new ResizeObserver(() => {
+      map.invalidateSize();
+    });
     obs.observe(el);
 
     return () => {
@@ -155,21 +171,32 @@ export function SantaCruzRealMap({
         color: isProv ? '#c4962c' : isReg ? '#ffffff' : 'rgba(10,60,35,0.55)',
         weight: isProv ? 3 : isReg ? 1.8 : 1,
         fillColor: REGION_COLORS[prov.regionId],
-        fillOpacity: layer === 'satellite' ? (isProv ? 0.34 : isReg ? 0.2 : 0.05) : isProv ? 0.48 : isReg ? 0.28 : 0.08,
+        fillOpacity:
+          layer === 'satellite'
+            ? isProv
+              ? 0.34
+              : isReg
+                ? 0.2
+                : 0.05
+            : isProv
+              ? 0.48
+              : isReg
+                ? 0.28
+                : 0.08,
       });
       if (isProv) poly.bringToFront();
     });
 
     if (selectedProvince) {
       const poly = polysRef.current.get(selectedProvince);
-      if (poly) map.fitBounds(poly.getBounds(), { padding: [28, 28], maxZoom: 10, animate: true });
+      if (poly) map.fitBounds(poly.getBounds(), { padding: [24, 24], maxZoom: 10, animate: true });
     }
   }, [activeRegionId, selectedProvince, layer]);
 
   const handleReset = () => {
     const map = mapRef.current;
     if (!map) return;
-    map.setView([-17.45, -61.2], 6, { animate: true });
+    map.fitBounds(SCZ_BOUNDS, { padding: [14, 14], animate: true });
   };
 
   return (
@@ -192,7 +219,11 @@ export function SantaCruzRealMap({
           Ver todo SCZ
         </button>
       </div>
-      <div ref={wrapRef} className="scz-real-canvas" aria-label="Mapa real de Santa Cruz con relieve, satélite y las 15 provincias" />
+      <div
+        ref={wrapRef}
+        className="scz-real-canvas"
+        aria-label="Mapa real de Santa Cruz con relieve, satélite y las 15 provincias"
+      />
     </div>
   );
 }

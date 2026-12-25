@@ -716,6 +716,8 @@
 .v10-atlas-map-meta strong {
   color: var(--brand-primary);
   font-family: var(--font-mono);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .v10-atlas-copy {
@@ -2081,9 +2083,15 @@
 
 .atlas-lum-story-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0.15rem;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.atlas-lum-story-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .atlas-lum-subtab {
@@ -2091,11 +2099,13 @@
   border: 0;
   border-block-end: 2px solid transparent;
   background: transparent;
-  padding: 0.55rem 0.8rem;
-  font-size: 0.82rem;
+  padding: 0.55rem 0.68rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-muted);
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .atlas-lum-subtab.is-active {

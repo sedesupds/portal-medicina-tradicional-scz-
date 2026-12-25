@@ -503,7 +503,9 @@ export default function AdminGatePage() {
           <div className="status-banner" data-tone="warning" role="status">
             <ShieldAlert size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
             <span>
-              <strong>Modo local sin conectar:</strong> añade tus variables en <code>.env.local</code>.
+              <strong>Base de datos sin conectar:</strong> agrega <code>VITE_SUPABASE_URL</code> y{' '}
+              <code>VITE_SUPABASE_ANON_KEY</code> en las variables de compilación del servidor
+              (Cloudflare) y vuelve a compilar.
             </span>
           </div>
         )}
