@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ChevronRight,
   Compass,
   ExternalLink,
+  FilePenLine,
+  Flower2,
   Leaf,
   MapPin,
   Mountain,
@@ -22,39 +25,166 @@ import { type AtlasRegionId } from '../../data/atlas';
 import { ATLAS_SENSORY, type AtlasPostcard } from '../../data/atlasExperience';
 import { ambientSoundscape } from '../../lib/ambientAudio';
 import { useLivePortalData } from '../../lib/realtimeCms';
+import { AtlasMiniLocator } from './AtlasMiniLocator';
+import { HorizonRevealLens } from './HorizonRevealLens';
 import { SantaCruzMap } from './SantaCruzMap';
+
+interface LightboxState {
+  regionId: AtlasRegionId;
+  cards: AtlasPostcard[];
+  index: number;
+}
 
 export function AtlasPage() {
   const { atlasRegions, herbarium } = useLivePortalData();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialParam = searchParams.get('region') as AtlasRegionId | null;
-  const validInitial = atlasRegions.some((r) => r.id === initialParam)
-    ? (initialParam as AtlasRegionId)
-    : 'chiquitania';
 
-  const [activeId, setActiveId] = useState<AtlasRegionId>(validInitial);
-  const [tourPlaying, setTourPlaying] = useState(false);
+  const [activeId, setActiveId] = useState<AtlasRegionId>(() =>
+    atlasRegions.some((r) => r.id === initialParam) ? (initialParam as AtlasRegionId) : 'guarayos',
+  );
+  const [dockVisible, setDockVisible] = useState(false);
+  const [onMapSection, setOnMapSection] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const [lightbox, setLightbox] = useState<AtlasPostcard | null>(null);
+  const [autoTour, setAutoTour] = useState(false);
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
-  const activeIndex = atlasRegions.findIndex((r) => r.id === activeId);
-  const region = atlasRegions[activeIndex] ?? atlasRegions[0];
-  const sensory = ATLAS_SENSORY[region.id] ?? ATLAS_SENSORY.chiquitania;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const prologueRef = useRef<HTMLElement>(null);
+  const horizonRefs = useRef<Record<string, HTMLElement | null>>({});
+  const mapSectionRef = useRef<HTMLElement>(null);
+  const scrollProgRef = useRef<HTMLDivElement>(null);
 
-  const featuredPlants = region.featuredPlantIds
-    .map((pid) => herbarium.find((p) => p.id === pid))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const activeRegion = useMemo(
+    () => atlasRegions.find((r) => r.id === activeId) ?? atlasRegions[0],
+    [atlasRegions, activeId],
+  );
+  const activeSensory = ATLAS_SENSORY[activeRegion.id] ?? ATLAS_SENSORY.chiquitania;
 
-  const selectRegion = (id: AtlasRegionId, pauseTour = false) => {
-    setActiveId(id);
-    setSearchParams({ region: id }, { replace: true });
-    if (pauseTour) setTourPlaying(false);
-  };
+  const jumpTo = useCallback(
+    (target: AtlasRegionId | 'map' | 'prologue', stopTour = true) => {
+      if (stopTour) setAutoTour(false);
+      if (target === 'prologue') {
+        prologueRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (target === 'map') {
+        mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      setActiveId(target);
+      setSearchParams({ region: target }, { replace: true });
+      horizonRefs.current[target]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [setSearchParams],
+  );
 
-  const stepRegion = (delta: number) => {
-    const nextIdx = (activeIndex + delta + atlasRegions.length) % atlasRegions.length;
-    selectRegion(atlasRegions[nextIdx].id, true);
-  };
+  // Si el usuario entra desde otro enlace con ?region=chiquitania, desplazarse suavemente allí
+  useEffect(() => {
+    if (!initialParam) return;
+    if (!atlasRegions.some((r) => r.id === initialParam)) return;
+    const t = window.setTimeout(() => {
+      horizonRefs.current[initialParam]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 180);
+    return () => window.clearTimeout(t);
+    // Solo al cargar la ruta con query inicial
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Sincronización en vivo del horizonte activo y visibilidad del dock flotante al hacer scroll
+  useEffect(() => {
+    const prologue = prologueRef.current;
+    const mapEl = mapSectionRef.current;
+
+    const dockObs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === prologue) {
+            setDockVisible(!entry.isIntersecting);
+          } else if (entry.target === mapEl) {
+            setOnMapSection(entry.isIntersecting);
+          }
+        }
+      },
+      { threshold: 0.18 },
+    );
+
+    if (prologue) dockObs.observe(prologue);
+    if (mapEl) dockObs.observe(mapEl);
+
+    const regionObs = new IntersectionObserver(
+      (entries) => {
+        let best: { id: AtlasRegionId; ratio: number } | null = null;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const rid = entry.target.getAttribute('data-region-id') as AtlasRegionId | null;
+          if (rid && (!best || entry.intersectionRatio > best.ratio)) {
+            best = { id: rid, ratio: entry.intersectionRatio };
+          }
+        }
+        if (best) setActiveId(best.id);
+      },
+      {
+        rootMargin: '-32% 0px -32% 0px',
+        threshold: [0.05, 0.25, 0.5, 0.75],
+      },
+    );
+
+    for (const r of atlasRegions) {
+      const el = horizonRefs.current[r.id];
+      if (el) regionObs.observe(el);
+    }
+
+    return () => {
+      dockObs.disconnect();
+      regionObs.disconnect();
+    };
+  }, [atlasRegions]);
+
+  // Fallback JS ligero de progreso de scroll y parallax para navegadores sin animation-timeline
+  useEffect(() => {
+    const supportsNative =
+      typeof CSS !== 'undefined' &&
+      CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (supportsNative || reduced) return;
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (scrollProgRef.current) {
+        scrollProgRef.current.style.transform = `scaleX(${ratio})`;
+      }
+      // Sutil parallax en el fondo del prólogo
+      const heroBg = prologueRef.current?.querySelector<HTMLElement>('.ajx-prologue-media');
+      if (heroBg && window.scrollY < window.innerHeight * 1.4) {
+        const shift = Math.min(80, window.scrollY * 0.14);
+        heroBg.style.transform = `translate3d(0, ${shift}px, 0) scale(${1.02 + ratio * 0.18})`;
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // Sincronizar paisaje sonoro ambiental automáticamente con el horizonte visible
+  useEffect(() => {
+    if (soundOn) ambientSoundscape.setRegion(activeId);
+  }, [activeId, soundOn]);
+
+  useEffect(() => {
+    return () => {
+      ambientSoundscape.stop();
+    };
+  }, []);
 
   const toggleSound = () => {
     if (soundOn) {
@@ -66,77 +196,89 @@ export function AtlasPage() {
     }
   };
 
-  // Sincronizar paisaje sonoro al cambiar de territorio
+  // Expedición automática guiada: avanza al siguiente horizonte cada 11 s (se detiene si el usuario interactúa)
   useEffect(() => {
-    if (soundOn) ambientSoundscape.setRegion(activeId);
-  }, [activeId, soundOn]);
+    if (!autoTour) return;
+    const id = window.setInterval(() => {
+      const idx = atlasRegions.findIndex((r) => r.id === activeId);
+      const next = atlasRegions[(idx + 1) % atlasRegions.length];
+      jumpTo(next.id, false);
+    }, 11000);
+    return () => window.clearInterval(id);
+  }, [autoTour, activeId, atlasRegions, jumpTo]);
 
-  // Apagar audio suavemente al salir del Atlas
+  // Detener auto-tour si el usuario desplaza manualmente la rueda o pantalla
   useEffect(() => {
+    if (!autoTour) return;
+    const cancel = () => setAutoTour(false);
+    window.addEventListener('wheel', cancel, { passive: true, once: true });
+    window.addEventListener('touchmove', cancel, { passive: true, once: true });
     return () => {
-      ambientSoundscape.stop();
+      window.removeEventListener('wheel', cancel);
+      window.removeEventListener('touchmove', cancel);
     };
-  }, []);
+  }, [autoTour]);
 
-  // Recorrido guiado automático (como un documental interactivo)
+  // Control nativo de <dialog> para visor ampliado de postales
   useEffect(() => {
-    if (!tourPlaying) return;
-    const timer = window.setInterval(() => {
-      setActiveId((prev) => {
-        const idx = atlasRegions.findIndex((r) => r.id === prev);
-        const next = atlasRegions[(idx + 1) % atlasRegions.length];
-        return next.id;
-      });
-    }, 8500);
-    return () => window.clearInterval(timer);
-  }, [tourPlaying, atlasRegions]);
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+    if (lightbox && !dlg.open) {
+      dlg.showModal();
+    } else if (!lightbox && dlg.open) {
+      dlg.close();
+    }
+  }, [lightbox]);
 
-  // Teclado: flechas para viajar y Escape para cerrar postal
+  // Flechas izquierda/derecha dentro del visor ampliado
   useEffect(() => {
+    if (!lightbox) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setLightbox(null);
-        return;
-      }
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === 'ArrowRight') {
-        const nextIdx = (activeIndex + 1) % atlasRegions.length;
-        setActiveId(atlasRegions[nextIdx].id);
-        setTourPlaying(false);
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.cards.length } : null,
+        );
       } else if (e.key === 'ArrowLeft') {
-        const prevIdx = (activeIndex - 1 + atlasRegions.length) % atlasRegions.length;
-        setActiveId(atlasRegions[prevIdx].id);
-        setTourPlaying(false);
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index - 1 + prev.cards.length) % prev.cards.length } : null,
+        );
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activeIndex, atlasRegions]);
+  }, [lightbox]);
+
+  const currentCard = lightbox ? lightbox.cards[lightbox.index] : null;
 
   return (
-    <div className="aj-page">
-      {/* 1. ESCENARIO CINEMATOGRÁFICO A SANGRE (Te transporta al territorio desde el primer segundo) */}
-      <section className="aj-cinema" aria-label={`Destino actual: ${region.title}`}>
-        {tourPlaying && (
-          <div key={`prog-${region.id}`} className="aj-progress-bar" aria-hidden="true" />
-        )}
+    <div className="ajx-page">
+      {/* Barra de profundidad de la expedición (complementa la barra superior con pulso dorado) */}
+      <div ref={scrollProgRef} className="ajx-exp-progress" aria-hidden="true" />
 
-        {/* Paisajes a pantalla completa con crossfade y Ken Burns suave */}
-        <div className="aj-backdrop-stack" aria-hidden="true">
-          {atlasRegions.map((item) => (
-            <img
-              key={item.id}
-              src={item.heroImage}
-              alt=""
-              width={1344}
-              height={756}
-              loading={item.id === activeId || item.id === validInitial ? 'eager' : 'lazy'}
-              decoding="async"
-              className={`aj-backdrop-img${item.id === activeId ? ' is-active' : ''}`}
-            />
-          ))}
-          <div className="aj-cinema-scrim" />
-          <div className="aj-motes">
+      {/* =================================================================
+          PRÓLOGO — PORTADA CINEMATOGRÁFICA DE EXPEDICIÓN (100svh + parallax)
+          ================================================================= */}
+      <section
+        id="aj-prologo"
+        ref={prologueRef}
+        className="ajx-prologue"
+        aria-labelledby="ajx-prologue-title"
+      >
+        <div className="ajx-prologue-media" aria-hidden="true">
+          <img
+            src="/assets/images/editorial/atlas-chiquitania.webp"
+            alt=""
+            width={1600}
+            height={900}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <div className="ajx-prologue-sunbeam" />
+          <div className="ajx-prologue-scrim" />
+          <div className="ajx-motes">
+            <i />
+            <i />
             <i />
             <i />
             <i />
@@ -146,331 +288,609 @@ export function AtlasPage() {
           </div>
         </div>
 
-        {/* Barra superior de atmósfera: coordenadas + sonido ambiental opcional */}
-        <div className="container aj-cinema-top">
-          <span className="aj-coords-pill">
-            <Compass size={13} aria-hidden="true" />
-            <span>
-              {region.index} / 04 · {sensory.coordinates}
+        <div className="container ajx-prologue-inner">
+          <div className="ajx-prologue-top">
+            <span className="ajx-glass-pill">
+              <Compass size={13} aria-hidden="true" />
+              <span>Expedición Territorial · 370.621 km² · 15 provincias</span>
             </span>
-          </span>
 
-          <button
-            type="button"
-            className={`aj-sound-btn${soundOn ? ' is-on' : ''}`}
-            aria-pressed={soundOn}
-            onClick={toggleSound}
-          >
-            {soundOn ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
-            <span>{soundOn ? `Sonido: ${sensory.soundLabel}` : 'Escuchar ambiente'}</span>
-          </button>
-        </div>
+            <button
+              type="button"
+              className={`ajx-glass-btn${soundOn ? ' is-lit' : ''}`}
+              aria-label={soundOn ? 'Silenciar sonido ambiental' : 'Activar sonido ambiental'}
+              onClick={toggleSound}
+            >
+              {soundOn ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
+              <span>{soundOn ? 'Sonido activo' : 'Escuchar el monte'}</span>
+            </button>
+          </div>
 
-        {/* Titular inmersivo en Newsreader serif + controles de viaje */}
-        <div className="container aj-cinema-content">
-          <div key={region.id} className="aj-cinema-copy">
-            <span className="aj-origin-eyebrow">
+          <div className="ajx-prologue-copy">
+            <span className="ajx-eyebrow">
               <Sparkles size={13} aria-hidden="true" />
-              {region.peoples} · Lengua {region.language}
+              Área de Medicina Tradicional · SEDES Santa Cruz
             </span>
-            <h1 className="aj-cinema-title">{region.title}</h1>
-            <p className="aj-cinema-sub">{region.subtitle}</p>
-          </div>
+            <h1 id="ajx-prologue-title" className="ajx-prologue-title">
+              Recorre la <em>medicina viva</em>
+              <br />
+              de Santa Cruz.
+            </h1>
+            <p className="ajx-prologue-lead">
+              Un viaje continuo desde los palmerales húmedos de Guarayos hasta las quebradas de la
+              Cordillera. Desliza para sentir cada paisaje, escuchar su atmósfera, comparar el
+              territorio con su flora real y ubicar las 15 provincias en el mapa vivo.
+            </p>
 
-          <div className="aj-cinema-controls">
-            <button
-              type="button"
-              className="aj-ctrl-circle"
-              aria-label="Destino anterior"
-              onClick={() => stepRegion(-1)}
-            >
-              <ArrowLeft size={16} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={`aj-ctrl-play${tourPlaying ? ' is-playing' : ''}`}
-              aria-pressed={tourPlaying}
-              onClick={() => setTourPlaying((p) => !p)}
-            >
-              {tourPlaying ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
-              <span>{tourPlaying ? 'Pausar viaje' : 'Iniciar viaje guiado'}</span>
-            </button>
-            <button
-              type="button"
-              className="aj-ctrl-circle"
-              aria-label="Siguiente destino"
-              onClick={() => stepRegion(1)}
-            >
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. DOCK DE DESTINOS (4 píldoras fotográficas para viajar de 1 toque + datos reales del clima) */}
-      <div className="container aj-dock-wrap">
-        <nav className="aj-route-dock" aria-label="Elegir destino del Atlas">
-          {atlasRegions.map((item) => {
-            const active = item.id === activeId;
-            return (
+            <div className="ajx-prologue-actions">
               <button
-                key={item.id}
                 type="button"
-                className={`aj-dest-card${active ? ' is-active' : ''}`}
-                aria-pressed={active}
-                onClick={() => selectRegion(item.id, true)}
+                className="ajx-btn-gold"
+                onClick={() => jumpTo('guarayos', true)}
               >
-                <img src={item.heroImage} alt="" width={120} height={80} loading="lazy" />
-                <div>
-                  <span>{item.index}</span>
-                  <strong>{item.shortName}</strong>
-                </div>
+                <span>Comenzar la expedición</span>
+                <ArrowDown size={16} aria-hidden="true" />
               </button>
-            );
-          })}
-        </nav>
-
-        <div className="aj-telemetry" aria-label="Condiciones del ecosistema">
-          <div>
-            <Mountain size={14} aria-hidden="true" />
-            <span>
-              <small>Altitud</small>
-              <strong>{sensory.elevation}</strong>
-            </span>
-          </div>
-          <div>
-            <Thermometer size={14} aria-hidden="true" />
-            <span>
-              <small>Clima</small>
-              <strong>{sensory.climate}</strong>
-            </span>
-          </div>
-          <div>
-            <Wind size={14} aria-hidden="true" />
-            <span>
-              <small>Aroma del monte</small>
-              <strong>{sensory.aroma}</strong>
-            </span>
-          </div>
-          <div>
-            <Sparkles size={14} aria-hidden="true" />
-            <span>
-              <small>Época ideal</small>
-              <strong>{sensory.bestSeason}</strong>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. CAPÍTULO 01 — SENTIR EL LUGAR (Foto real cultural + relato sensorial inmersivo) */}
-      <section className="aj-band aj-band-page" aria-labelledby="aj-ch1-title">
-        <div className="container aj-chapter-split">
-          <figure className="aj-culture-frame">
-            <img
-              src={sensory.cultureImage}
-              alt={sensory.cultureAlt}
-              width={960}
-              height={760}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>{sensory.cultureLabel}</figcaption>
-          </figure>
-
-          <div className="aj-chapter-copy">
-            <span className="v10-kicker">Capítulo 01 · Sentir el lugar</span>
-            <h2 id="aj-ch1-title" className="v10-serif-h2">
-              {sensory.chapterTitle}
-            </h2>
-            <p className="aj-prose">{sensory.sensoryParagraph}</p>
-            <p className="aj-prose is-muted">{region.storyLead}</p>
-            <blockquote className="aj-quote">{sensory.cultureQuote}</blockquote>
-            <div className="aj-inline-actions">
-              <a href="#aj-mapa-territorio" className="v10-btn-emerald">
-                <MapPin size={15} aria-hidden="true" />
-                <span>Ver en el mapa de Santa Cruz</span>
-              </a>
               <button
                 type="button"
-                className="v10-btn-porcelain"
-                onClick={() => stepRegion(1)}
+                className="ajx-btn-glass"
+                onClick={() => {
+                  setAutoTour(true);
+                  jumpTo('guarayos', false);
+                }}
               >
-                <span>Siguiente destino</span>
-                <ArrowRight size={15} aria-hidden="true" />
+                <Play size={15} aria-hidden="true" />
+                <span>Viaje automático</span>
+              </button>
+              <button
+                type="button"
+                className="ajx-btn-text-light"
+                onClick={() => jumpTo('map', true)}
+              >
+                <span>Ir al mapa (15 prov.)</span>
+                <ChevronRight size={15} aria-hidden="true" />
               </button>
             </div>
           </div>
+
+          {/* 4 portales fotográficos para elegir por dónde empezar el recorrido */}
+          <nav className="ajx-portal-strip" aria-label="Saltar a un horizonte de Santa Cruz">
+            {atlasRegions.map((item) => {
+              const s = ATLAS_SENSORY[item.id];
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="ajx-portal-card"
+                  onClick={() => jumpTo(item.id, true)}
+                >
+                  <img src={item.heroImage} alt="" width={160} height={110} loading="eager" />
+                  <div>
+                    <span className="ajx-portal-meta">
+                      {item.index} · {s.elevation}
+                    </span>
+                    <strong>{item.shortName}</strong>
+                  </div>
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </section>
 
-      {/* 4. CAPÍTULO 02 — POSTALES REALES DEL TERRITORIO (Tira deslizable con 1 pulgar en iPhone) */}
-      <section className="aj-band aj-band-paper" aria-labelledby="aj-ch2-title">
-        <div className="container">
-          <div className="aj-section-head">
-            <div>
-              <span className="v10-kicker">Capítulo 02 · Postales reales</span>
-              <h2 id="aj-ch2-title" className="v10-serif-h2">
-                Miradas de <em>{region.shortName}</em>
-              </h2>
-            </div>
-            <p className="aj-swipe-hint">Toca una postal para abrirla en grande</p>
-          </div>
-
-          <div className="aj-filmstrip">
-            {sensory.postcards.map((card) => (
-              <button
-                key={`${region.id}-${card.place}`}
-                type="button"
-                className="aj-postcard"
-                onClick={() => setLightbox(card)}
-              >
-                <div className="aj-postcard-media">
-                  <img src={card.image} alt={card.alt} width={800} height={600} loading="lazy" />
-                  <span className="aj-postcard-coords">{card.coords}</span>
-                </div>
-                <div className="aj-postcard-body">
-                  <strong>{card.place}</strong>
-                  <p>{card.caption}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. CAPÍTULO 03 — LA FARMACIA VIVA DEL MONTE (Grandes láminas botánicas) */}
-      <section className="aj-band aj-band-page" aria-labelledby="aj-ch3-title">
-        <div className="container">
-          <div className="v10-split-head is-align-end">
-            <div>
-              <span className="v10-kicker">Capítulo 03 · Botánica ancestral</span>
-              <h2 id="aj-ch3-title" className="v10-serif-h2">
-                La farmacia viva de <em>{region.shortName}</em>
-              </h2>
-            </div>
-            <Link
-              to={`/herbario?region=${encodeURIComponent(region.herbariumFilter)}`}
-              className="v10-inline-link"
+      {/* =================================================================
+          RIEL VERTICAL DE CAPÍTULOS Y ALTITUD (Escritorio derecho)
+          ================================================================= */}
+      <aside
+        className={`ajx-chapter-rail${dockVisible ? ' is-visible' : ''}`}
+        aria-label="Índice de la expedición"
+      >
+        {atlasRegions.map((item) => {
+          const current = !onMapSection && activeId === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`ajx-rail-dot${current ? ' is-active' : ''}`}
+              aria-label={`Ir a ${item.shortName}`}
+              onClick={() => jumpTo(item.id, true)}
             >
-              <span>Ver todas en el Herbario</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
+              <span className="ajx-rail-label">
+                {item.index} · {item.shortName}
+              </span>
+              <i />
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          className={`ajx-rail-dot${onMapSection ? ' is-active' : ''}`}
+          aria-label="Ir al mapa de 15 provincias"
+          onClick={() => jumpTo('map', true)}
+        >
+          <span className="ajx-rail-label">05 · Mapa 15 Prov.</span>
+          <i />
+        </button>
+      </aside>
 
-          <div className="aj-plants-row">
-            {featuredPlants.map((plant, idx) => (
-              <Link key={plant.id} to={`/herbario?planta=${plant.id}`} className="aj-plant-plate">
-                <div className="aj-plant-media">
-                  <img src={plant.imageUrl} alt={plant.commonName} width={720} height={540} loading="lazy" />
-                  <span className="aj-plate-num">Fig. {String(idx + 1).padStart(2, '0')}</span>
+      {/* =================================================================
+          HORIZONTES 01 → 04 · EXPEDICIÓN SCROLLYTELLING CONTINUA
+          Cada territorio tiene su propio escenario sticky a pantalla completa
+          con relatos de cristal esmerilado y lente interactivo "paisaje ↔ remedio",
+          seguido de un puente luminoso en papel porcelana con postales y botánica.
+          ================================================================= */}
+      {atlasRegions.map((region) => {
+        const sensory = ATLAS_SENSORY[region.id] ?? ATLAS_SENSORY.chiquitania;
+        const featuredPlants = region.featuredPlantIds
+          .map((pid) => herbarium.find((p) => p.id === pid))
+          .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+        return (
+          <article
+            key={region.id}
+            id={`hz-${region.id}`}
+            data-region-id={region.id}
+            ref={(el) => {
+              horizonRefs.current[region.id] = el;
+            }}
+            className="ajx-horizon"
+            aria-labelledby={`hz-title-${region.id}`}
+          >
+            {/* FASE A: Escenario inmersivo sticky a sangre con historia y lente interactivo */}
+            <div className="ajx-scrolly-track">
+              <div className="ajx-sticky-stage" aria-hidden="true">
+                <img
+                  src={region.heroImage}
+                  alt=""
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="ajx-stage-photo"
+                />
+                <div
+                  className="ajx-stage-tint"
+                  style={{ background: sensory.backdropTint }}
+                />
+                <div className="ajx-stage-scrim" />
+                <span className="ajx-giant-num">{region.index}</span>
+                <div className="ajx-motes">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
                 </div>
-                <div className="aj-plant-body">
-                  <span className="v10-kicker-sm">{plant.family}</span>
-                  <h3>{plant.commonName}</h3>
-                  <p className="aj-plant-sci">{plant.scientificName}</p>
-                  <p className="aj-plant-use">{plant.traditionalUse}</p>
-                  <span className="v10-card-link">
-                    Abrir ficha completa <ChevronRight size={13} aria-hidden="true" />
+                <div className="ajx-stage-hud">
+                  <span>
+                    <Compass size={12} /> {sensory.coordinates}
+                  </span>
+                  <span>
+                    <Mountain size={12} /> {sensory.elevation}
                   </span>
                 </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* 6. CAPÍTULO 04 — MAPA DE LAS 15 PROVINCIAS DE SANTA CRUZ + SALUD INTERCULTURAL */}
-      <section id="aj-mapa-territorio" className="aj-band aj-band-paper" aria-labelledby="aj-ch4-title">
+              <div className="container ajx-scrolly-beats">
+                {/* Beat 1: Llegada al territorio */}
+                <div className="ajx-beat ajx-beat-hero ajx-reveal">
+                  <span className="ajx-eyebrow">
+                    Horizonte {region.index} / 04 · {region.peoples}
+                  </span>
+                  <h2 id={`hz-title-${region.id}`} className="ajx-horizon-title">
+                    {region.title}
+                  </h2>
+                  <p className="ajx-horizon-sub">{region.subtitle}</p>
+
+                  <div className="ajx-beat-badges">
+                    <div className="ajx-metric-glass">
+                      <strong>{sensory.keyMetric.value}</strong>
+                      <span>{sensory.keyMetric.label}</span>
+                    </div>
+                    <div className="ajx-telemetry-glass">
+                      <span>
+                        <Thermometer size={13} aria-hidden="true" />
+                        {sensory.climate}
+                      </span>
+                      <span>
+                        <Wind size={13} aria-hidden="true" />
+                        Lengua {region.language}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Beat 2: Sentir el lugar (tarjeta esmerilada luminosa con retrato cultural real) */}
+                <div className="ajx-beat ajx-beat-story ajx-reveal">
+                  <div className="ajx-glass-panel">
+                    <figure className="ajx-panel-photo">
+                      <img
+                        src={sensory.cultureImage}
+                        alt={sensory.cultureAlt}
+                        width={900}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption>{sensory.cultureLabel}</figcaption>
+                    </figure>
+
+                    <div className="ajx-panel-copy">
+                      <span className="v10-kicker">Sentir el lugar · {sensory.bestSeason}</span>
+                      <h3 className="v10-serif-h2">{sensory.chapterTitle}</h3>
+                      <p className="ajx-prose">{sensory.sensoryParagraph}</p>
+                      <p className="ajx-prose is-muted">{region.storyLead}</p>
+                      <blockquote className="ajx-quote">{sensory.cultureQuote}</blockquote>
+
+                      <div className="ajx-aroma-chip">
+                        <Wind size={14} aria-hidden="true" />
+                        <span>
+                          <strong>Aroma del monte:</strong> {sensory.aroma}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Beat 3: Lente interactivo "Del paisaje al remedio" */}
+                <div className="ajx-beat ajx-beat-lens ajx-reveal">
+                  <div className="ajx-lens-wrap">
+                    <div className="ajx-lens-head">
+                      <span className="ajx-eyebrow">
+                        <Sparkles size={13} aria-hidden="true" />
+                        Experiencia interactiva · Desliza la lente
+                      </span>
+                      <h3>Del paisaje al remedio real</h3>
+                    </div>
+                    <HorizonRevealLens lens={sensory.revealLens} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* FASE B: Puente luminoso en papel porcelana (Postales + Farmacia Viva + Salud Pública) */}
+            <div className="ajx-paper-bridge">
+              <div className="container ajx-bridge-stack">
+                {/* Postales reales con visor nativo <dialog> */}
+                <section className="ajx-bridge-block" aria-label={`Postales de ${region.shortName}`}>
+                  <div className="ajx-section-head">
+                    <div>
+                      <span className="v10-kicker">Postales reales · {region.index}</span>
+                      <h3 className="v10-serif-h2">
+                        Miradas de <em>{region.shortName}</em>
+                      </h3>
+                    </div>
+                    <p className="ajx-hint">Toca una postal para abrirla a pantalla completa</p>
+                  </div>
+
+                  <div className="ajx-filmstrip">
+                    {sensory.postcards.map((card, cIdx) => (
+                      <button
+                        key={`${region.id}-${card.place}`}
+                        type="button"
+                        className="ajx-postcard"
+                        onClick={() =>
+                          setLightbox({ regionId: region.id, cards: sensory.postcards, index: cIdx })
+                        }
+                      >
+                        <div className="ajx-postcard-media">
+                          <img src={card.image} alt={card.alt} width={800} height={600} loading="lazy" />
+                          <span className="ajx-postcard-coords">{card.coords}</span>
+                        </div>
+                        <div className="ajx-postcard-body">
+                          <strong>{card.place}</strong>
+                          <p>{card.caption}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                {/* La farmacia viva del monte (5 láminas alineadas en 1 fila escritorio / carrusel móvil) */}
+                <section
+                  className="ajx-bridge-block"
+                  aria-label={`Plantas medicinales de ${region.shortName}`}
+                >
+                  <div className="v10-split-head is-align-end">
+                    <div>
+                      <span className="v10-kicker">Botánica ancestral</span>
+                      <h3 className="v10-serif-h2">
+                        La farmacia viva de <em>{region.shortName}</em>
+                      </h3>
+                    </div>
+                    <Link
+                      to={`/herbario?region=${encodeURIComponent(region.herbariumFilter)}`}
+                      className="v10-inline-link"
+                    >
+                      <span>Ver todas en el Herbario</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  <div className="ajx-plants-row">
+                    {featuredPlants.map((plant, idx) => (
+                      <Link
+                        key={plant.id}
+                        to={`/herbario?planta=${plant.id}`}
+                        className="ajx-plant-plate"
+                      >
+                        <div className="ajx-plant-media">
+                          <img
+                            src={plant.imageUrl}
+                            alt={plant.commonName}
+                            width={720}
+                            height={540}
+                            loading="lazy"
+                          />
+                          <span className="ajx-plate-num">Fig. {String(idx + 1).padStart(2, '0')}</span>
+                        </div>
+                        <div className="ajx-plant-body">
+                          <span className="v10-kicker-sm">{plant.family}</span>
+                          <h4>{plant.commonName}</h4>
+                          <p className="ajx-plant-sci">{plant.scientificName}</p>
+                          <p className="ajx-plant-use">{plant.traditionalUse}</p>
+                          <span className="v10-card-link">
+                            Abrir ficha <ChevronRight size={13} aria-hidden="true" />
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Franja institucional limpia con municipios y puente al mapa real */}
+                <div className="ajx-territory-bar">
+                  <div className="ajx-territory-main">
+                    <span className="ajx-safci-pill">
+                      <Leaf size={14} aria-hidden="true" />
+                      {region.safciNote}
+                    </span>
+                    <p className="ajx-munis">
+                      <strong>Municipios:</strong> {region.municipalities.join(' · ')}
+                    </p>
+                  </div>
+                  <div className="ajx-territory-actions">
+                    <a
+                      href={region.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="v10-inline-link"
+                    >
+                      <span>{region.sourceLabel}</span>
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      className="v10-btn-emerald"
+                      onClick={() => {
+                        setActiveId(region.id);
+                        jumpTo('map', true);
+                      }}
+                    >
+                      <MapPin size={14} aria-hidden="true" />
+                      <span>Ubicar en el mapa</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+
+      {/* =================================================================
+          CAPÍTULO 05 — SANTUARIO CARTOGRÁFICO DE SANTA CRUZ (15 PROVINCIAS)
+          ================================================================= */}
+      <section
+        id="aj-mapa-territorio"
+        ref={mapSectionRef}
+        className="ajx-map-finale"
+        aria-labelledby="ajx-map-title"
+      >
         <div className="container">
-          <div className="aj-section-head">
+          <div className="ajx-section-head">
             <div>
-              <span className="v10-kicker">Capítulo 04 · Cartografía y salud</span>
-              <h2 id="aj-ch4-title" className="v10-serif-h2">
-                Donde el saber se une con <em>Santa Cruz</em>
+              <span className="v10-kicker">Capítulo 05 · Cartografía viva de Santa Cruz</span>
+              <h2 id="ajx-map-title" className="v10-serif-h2">
+                Explora las <em>15 provincias</em> y su red de salud
               </h2>
             </div>
+            <p className="ajx-hint">
+              Cambia entre las 15 provincias limpias y la vista satelital real
+            </p>
           </div>
 
-          <div className="aj-map-grid">
-            <div className="aj-map-col">
+          <div className="ajx-map-grid">
+            <div className="ajx-map-col">
               <SantaCruzMap
                 activeRegionId={activeId}
-                onSelectRegion={(id) => selectRegion(id, true)}
+                onSelectRegion={(id) => {
+                  setActiveId(id);
+                  setSearchParams({ region: id }, { replace: true });
+                }}
                 defaultView="vector"
               />
             </div>
 
-            <aside className="aj-info-card">
-              <span className="v10-kicker-sm">Articulación territorial · Ley N.º 459</span>
-              <h3>{region.shortName} en la red pública</h3>
-              <p className="aj-prose">{region.territoryDetail}</p>
-              <p className="aj-prose">{region.knowledgeDetail}</p>
-              <div className="aj-safci-box">
-                <Leaf size={15} aria-hidden="true" />
-                <span>{region.safciNote}</span>
-              </div>
-              <p className="aj-munis">
-                <strong>Municipios:</strong> {region.municipalities.join(' · ')}
-              </p>
-              <a
-                href={region.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="v10-inline-link"
-              >
-                <span>Fuente verificable: {region.sourceLabel}</span>
-                <ExternalLink size={14} aria-hidden="true" />
-              </a>
+            <aside className="ajx-finale-card">
+              <span className="v10-kicker-sm">Territorio seleccionado · Ley N.º 459</span>
+              <h3>{activeRegion.title}</h3>
+              <p className="ajx-prose">{activeRegion.territoryDetail}</p>
+              <p className="ajx-prose is-muted">{activeRegion.knowledgeDetail}</p>
 
-              <div className="aj-next-banner">
+              <div className="ajx-finale-stats">
+                <div>
+                  <strong>{activeSensory.elevation}</strong>
+                  <span>Altitud</span>
+                </div>
+                <div>
+                  <strong>{activeSensory.climate.split('·')[0].trim()}</strong>
+                  <span>Clima</span>
+                </div>
+                <div>
+                  <strong>{activeRegion.municipalities.length}</strong>
+                  <span>Municipios clave</span>
+                </div>
+              </div>
+
+              <div className="ajx-finale-links">
                 <Link to="/contacto" className="v10-btn-emerald">
                   <MapPin size={15} aria-hidden="true" />
-                  <span>Ubicar centros de salud</span>
+                  <span>Ubicar los 65 centros de salud</span>
                 </Link>
-                <button
-                  type="button"
-                  className="v10-btn-porcelain"
-                  onClick={() => {
-                    stepRegion(1);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  <span>Viajar al siguiente territorio</span>
-                  <ArrowRight size={15} aria-hidden="true" />
-                </button>
+                <Link to="/herbario" className="v10-btn-porcelain">
+                  <Flower2 size={15} aria-hidden="true" />
+                  <span>Herbario Digital (16 especies)</span>
+                </Link>
+                <Link to="/editor-pdf" className="v10-btn-porcelain">
+                  <FilePenLine size={15} aria-hidden="true" />
+                  <span>Llenar formularios oficiales</span>
+                </Link>
               </div>
             </aside>
           </div>
         </div>
       </section>
 
-      {/* Lightbox para ver postales reales en pantalla completa */}
-      {lightbox && (
-        <div
-          className="aj-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.place}
-          onClick={() => setLightbox(null)}
-        >
-          <div className="aj-lightbox-card" onClick={(e) => e.stopPropagation()}>
+      {/* =================================================================
+          DOCK FLOTANTE DE EXPEDICIÓN (Mapa localizador + Audio + Auto-viaje)
+          ================================================================= */}
+      <nav
+        className={`ajx-exp-dock${dockVisible ? ' is-visible' : ''}`}
+        aria-label="Navegación rápida de la expedición"
+      >
+        <div className="ajx-dock-locator">
+          <AtlasMiniLocator activeRegionId={activeId} onJump={(id) => jumpTo(id, true)} />
+        </div>
+
+        <div className="ajx-dock-tabs">
+          {atlasRegions.map((item) => {
+            const active = !onMapSection && activeId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`ajx-dock-pill${active ? ' is-active' : ''}`}
+                onClick={() => jumpTo(item.id, true)}
+              >
+                <span>{item.index}</span>
+                <strong>{item.shortName}</strong>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            className={`ajx-dock-pill${onMapSection ? ' is-active' : ''}`}
+            onClick={() => jumpTo('map', true)}
+          >
+            <MapPin size={12} aria-hidden="true" />
+            <strong>Mapa</strong>
+          </button>
+        </div>
+
+        <div className="ajx-dock-controls">
+          <button
+            type="button"
+            className={`ajx-dock-icon${autoTour ? ' is-lit' : ''}`}
+            aria-label={autoTour ? 'Pausar viaje automático' : 'Iniciar viaje automático'}
+            onClick={() => {
+              if (autoTour) {
+                setAutoTour(false);
+              } else {
+                setAutoTour(true);
+                const idx = atlasRegions.findIndex((r) => r.id === activeId);
+                const next = atlasRegions[(idx + 1) % atlasRegions.length];
+                jumpTo(onMapSection ? 'guarayos' : next.id, false);
+              }
+            }}
+          >
+            {autoTour ? <Pause size={14} /> : <Play size={14} />}
+          </button>
+          <button
+            type="button"
+            className={`ajx-dock-icon${soundOn ? ' is-lit' : ''}`}
+            aria-label={soundOn ? 'Silenciar paisaje sonoro' : 'Activar paisaje sonoro'}
+            onClick={toggleSound}
+          >
+            {soundOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* =================================================================
+          VISOR NATIVO <dialog> DE POSTALES (Esc + clic fuera + flechas)
+          ================================================================= */}
+      <dialog
+        ref={dialogRef}
+        className="ajx-dialog"
+        aria-label={currentCard?.place ?? 'Postal del Atlas'}
+        onCancel={(e) => {
+          e.preventDefault();
+          setLightbox(null);
+        }}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setLightbox(null);
+        }}
+      >
+        {lightbox && currentCard && (
+          <div className="ajx-dialog-card">
             <button
               type="button"
-              className="aj-lightbox-close"
+              className="ajx-dialog-close"
               aria-label="Cerrar postal"
               onClick={() => setLightbox(null)}
             >
               <X size={18} />
             </button>
-            <img src={lightbox.image} alt={lightbox.alt} />
-            <div className="aj-lightbox-caption">
-              <span>{lightbox.coords}</span>
-              <h3>{lightbox.place}</h3>
-              <p>{lightbox.caption}</p>
+
+            <div className="ajx-dialog-media">
+              <img src={currentCard.image} alt={currentCard.alt} />
+              {lightbox.cards.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="ajx-dialog-nav is-prev"
+                    aria-label="Postal anterior"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev
+                          ? { ...prev, index: (prev.index - 1 + prev.cards.length) % prev.cards.length }
+                          : null,
+                      )
+                    }
+                  >
+                    <ArrowLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="ajx-dialog-nav is-next"
+                    aria-label="Siguiente postal"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev ? { ...prev, index: (prev.index + 1) % prev.cards.length } : null,
+                      )
+                    }
+                  >
+                    <ArrowRight size={18} />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="ajx-dialog-caption">
+              <div className="ajx-dialog-meta">
+                <span>{currentCard.coords}</span>
+                <span>
+                  {lightbox.index + 1} / {lightbox.cards.length}
+                </span>
+              </div>
+              <h3>{currentCard.place}</h3>
+              <p>{currentCard.caption}</p>
+              {currentCard.credit && <small>{currentCard.credit}</small>}
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </div>
   );
 }
