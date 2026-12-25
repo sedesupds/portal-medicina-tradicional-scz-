@@ -5,6 +5,7 @@ import {
   Newspaper,
   Play,
   PlayCircle,
+  Search,
   X,
 } from 'lucide-react';
 import { getSupabaseClient } from '../../lib/supabase';
@@ -154,6 +155,7 @@ export default function ComunidadPage() {
   const [activities, setActivities] = useState<ActivityRow[]>([]);
   const [notices, setNotices] = useState<NoticeRow[]>([]);
   const [faqCategory, setFaqCategory] = useState<string>('Todas');
+  const [faqQuery, setFaqQuery] = useState('');
   const [playingVideo, setPlayingVideo] = useState<VideoRow | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -244,10 +246,16 @@ export default function ComunidadPage() {
     [activeFaqs],
   );
 
-  const visibleFaqs = useMemo(
-    () => (faqCategory === 'Todas' ? activeFaqs : activeFaqs.filter((f) => f.category === faqCategory)),
-    [activeFaqs, faqCategory],
-  );
+  const visibleFaqs = useMemo(() => {
+    const q = faqQuery.trim().toLocaleLowerCase('es');
+    return activeFaqs.filter((f) => {
+      const mCat = faqCategory === 'Todas' || f.category === faqCategory;
+      const mQ =
+        !q ||
+        `${f.q} ${f.a} ${f.category} ${f.ref}`.toLocaleLowerCase('es').includes(q);
+      return mCat && mQ;
+    });
+  }, [activeFaqs, faqCategory, faqQuery]);
 
   const [featuredVideo, ...otherVideos] = videos;
   const featuredYtId = featuredVideo ? extractYouTubeId(featuredVideo.video_url) : null;
@@ -263,9 +271,14 @@ export default function ComunidadPage() {
             Saberes que dialogan <span>con la salud cruceña.</span>
           </h1>
           <p className="ap-section-sub">
-            Tutoriales audiovisuales oficiales en vivo desde Supabase, fuentes institucionales
-            verificables y respuestas claras sobre RUMETRAB, informes mensuales y normativa.
+            Tutoriales audiovisuales oficiales, fuentes institucionales verificables y respuestas
+            claras sobre RUMETRAB, informes mensuales y normativa vigente.
           </p>
+          <nav className="v16-jump-pills" aria-label="Ir a una sección de Comunidad">
+            <a href="#videos-title" className="v16-jump-pill">Videoteca ({videos.length})</a>
+            <a href="#fuentes-title" className="v16-jump-pill">Fuentes oficiales</a>
+            <a href="#faq-title" className="v16-jump-pill">Preguntas frecuentes ({activeFaqs.length})</a>
+          </nav>
         </div>
       </section>
 
@@ -533,6 +546,19 @@ export default function ComunidadPage() {
               Respuestas verificadas según la Ley N.º 459, el D.S. N.º 2436 y la normativa del
               Ministerio de Salud y Deportes.
             </p>
+            <div className="v16-faq-search">
+              <Search size={15} aria-hidden="true" />
+              <label htmlFor="com-faq-search" className="sr-only">
+                Buscar en preguntas frecuentes
+              </label>
+              <input
+                id="com-faq-search"
+                type="search"
+                placeholder="Buscar costo, partera, informe, Ley 459…"
+                value={faqQuery}
+                onChange={(e) => setFaqQuery(e.target.value)}
+              />
+            </div>
             <div className="chip-row" role="group" aria-label="Filtrar preguntas por categoría">
               {faqCategories.map((cat) => (
                 <button
@@ -549,21 +575,39 @@ export default function ComunidadPage() {
           </div>
 
           <div className="com-faq-list">
-            {visibleFaqs.map((item, idx) => (
-              <details key={item.id} className="com-faq-item" open={idx === 0}>
-                <summary>
-                  <div>
-                    <span className="com-faq-cat">{item.category}</span>
-                    <strong>{item.q}</strong>
+            {visibleFaqs.length === 0 ? (
+              <div className="surface-card herb-empty">
+                <p style={{ color: 'var(--ink-secondary)', margin: 0 }}>
+                  Ninguna pregunta coincide con tu búsqueda.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    setFaqQuery('');
+                    setFaqCategory('Todas');
+                  }}
+                >
+                  Ver todas las preguntas
+                </button>
+              </div>
+            ) : (
+              visibleFaqs.map((item, idx) => (
+                <details key={item.id} className="com-faq-item" open={idx === 0}>
+                  <summary>
+                    <div>
+                      <span className="com-faq-cat">{item.category}</span>
+                      <strong>{item.q}</strong>
+                    </div>
+                    <ChevronDown size={18} aria-hidden="true" className="com-faq-chev" />
+                  </summary>
+                  <div className="com-faq-body">
+                    <p>{item.a}</p>
+                    <small>Base legal: {item.ref}</small>
                   </div>
-                  <ChevronDown size={18} aria-hidden="true" className="com-faq-chev" />
-                </summary>
-                <div className="com-faq-body">
-                  <p>{item.a}</p>
-                  <small>Base legal: {item.ref}</small>
-                </div>
-              </details>
-            ))}
+                </details>
+              ))
+            )}
           </div>
         </div>
       </section>

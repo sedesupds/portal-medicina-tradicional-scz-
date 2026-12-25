@@ -79,7 +79,7 @@ export const LOCAL_OFFICIAL_FORMS: OfficialFormOption[] = [
     id: 'local-informe-mensual',
     templateCode: 'PDF-USR-59525-EI1',
     title: 'Informe Mensual de Medicina Tradicional',
-    subtitle: '2 páginas · Formulario tabular (calibrable en /admin)',
+    subtitle: '2 páginas · Formulario tabular (modo de escritura libre disponible)',
     pdfUrl: '/assets/pdfs/forms/informe-mensual.pdf',
     fileSize: 170643,
     category: 'Formularios oficiales',

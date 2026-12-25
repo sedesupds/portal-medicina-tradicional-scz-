@@ -1,9 +1,19 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, ExternalLink, Eye, FilePenLine, FileText, Search, X } from 'lucide-react';
+import {
+  BookOpen,
+  Download,
+  ExternalLink,
+  Eye,
+  FilePenLine,
+  FileText,
+  Search,
+  X,
+} from 'lucide-react';
 import { getSupabaseClient } from '../../lib/supabase';
 import { subscribeRealtimeTable } from '../../lib/realtimeCms';
 import { VERIFIABLE_SOURCES } from '../../lib/siteConfig';
+import { LOCAL_OFFICIAL_FORMS } from '../pdf/types';
 
 interface LibraryDoc {
   id: string;
@@ -28,6 +38,16 @@ const LOCAL_FALLBACK_DOCS: LibraryDoc[] = [
     is_editable_form: false,
     form_template_code: null,
   },
+  ...LOCAL_OFFICIAL_FORMS.map((f) => ({
+    id: f.id,
+    title: f.title,
+    category: f.category || 'Formularios oficiales',
+    description: f.subtitle,
+    public_url: f.pdfUrl,
+    file_size: f.fileSize || 0,
+    is_editable_form: true,
+    form_template_code: f.templateCode,
+  })),
 ];
 
 function formatSize(bytes: number): string {
@@ -38,7 +58,10 @@ function formatSize(bytes: number): string {
 
 export function BibliotecaPage() {
   const [docs, setDocs] = useState<LibraryDoc[]>(LOCAL_FALLBACK_DOCS);
-  const [categories, setCategories] = useState<string[]>(['Todas']);
+  const [categories, setCategories] = useState<string[]>(() => [
+    'Todas',
+    ...Array.from(new Set(LOCAL_FALLBACK_DOCS.map((d) => d.category))),
+  ]);
   const [activeCat, setActiveCat] = useState('Todas');
   const [query, setQuery] = useState('');
   const [previewDoc, setPreviewDoc] = useState<LibraryDoc | null>(null);
@@ -76,9 +99,13 @@ export function BibliotecaPage() {
           .order('title'),
       ]).then(([catRes, docRes]) => {
         if (!active) return;
+        const remoteDocs = (docRes.data as LibraryDoc[]) || [];
+        const remoteCodes = new Set(remoteDocs.map((d) => d.form_template_code).filter(Boolean));
         const mergedDocs = [
-          ...LOCAL_FALLBACK_DOCS,
-          ...((docRes.data as LibraryDoc[]) || []),
+          ...LOCAL_FALLBACK_DOCS.filter(
+            (d) => !d.form_template_code || !remoteCodes.has(d.form_template_code),
+          ),
+          ...remoteDocs,
         ];
         setDocs(mergedDocs);
         const cats = new Set<string>(['Todas']);
@@ -111,15 +138,20 @@ export function BibliotecaPage() {
     });
   }, [docs, activeCat, query]);
 
+  const countByCategory = (cat: string) =>
+    cat === 'Todas' ? docs.length : docs.filter((d) => d.category === cat).length;
+
   return (
     <div className="module-page">
       <section className="page-intro">
         <div className="container page-intro-inner">
           <span className="eyebrow">Repositorio oficial · Normativa y documentos</span>
-          <h1 className="page-title">Biblioteca <em>Documental</em></h1>
+          <h1 className="page-title">
+            Biblioteca <em>Documental</em>
+          </h1>
           <p className="section-lead">
-            Acceso directo a la normativa boliviana, guías de requisitos RUMETRAB y formularios
-            editables publicados por el SEDES Santa Cruz.
+            Acceso directo a la normativa boliviana vigente, compendios técnicos y formularios
+            oficiales editables del Área de Medicina Tradicional — SEDES Santa Cruz.
           </p>
         </div>
       </section>
@@ -134,7 +166,7 @@ export function BibliotecaPage() {
             <input
               id="bib-search"
               type="search"
-              placeholder="Buscar Ley 459, partera, RUMETRAB, informe…"
+              placeholder="Buscar Ley 459, RUMETRAB, informe mensual…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -153,86 +185,117 @@ export function BibliotecaPage() {
               aria-pressed={activeCat === cat}
               onClick={() => setActiveCat(cat)}
             >
-              {cat}
+              {cat} ({countByCategory(cat)})
             </button>
           ))}
         </div>
       </section>
 
       <section className="container section-block">
-        <div className="docs-grid">
-          {filtered.map((doc) => (
-            <article key={doc.id} className="surface-card doc-card">
-              <div className="doc-card-top">
-                <span className="plate-tag">{doc.category}</span>
-                {doc.file_size > 0 && (
-                  <span className="doc-size-badge" data-heavy={doc.file_size > 3_500_000}>
-                    {formatSize(doc.file_size)}
-                  </span>
+        {filtered.length === 0 ? (
+          <div className="surface-card herb-empty">
+            <h2>No encontramos documentos con esa búsqueda</h2>
+            <p style={{ color: 'var(--ink-secondary)' }}>
+              Prueba otra palabra clave (como «459», «RUMETRAB» o «informe»).
+            </p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                setQuery('');
+                setActiveCat('Todas');
+              }}
+            >
+              Ver todos los documentos
+            </button>
+          </div>
+        ) : (
+          <div className="docs-grid">
+            {filtered.map((doc) => (
+              <article key={doc.id} className="surface-card doc-card v16-gold-card">
+                <div className="doc-card-top">
+                  <span className="plate-tag">{doc.category}</span>
+                  {doc.file_size > 0 && (
+                    <span className="doc-size-badge" data-heavy={doc.file_size > 3_500_000}>
+                      {formatSize(doc.file_size)}
+                    </span>
+                  )}
+                </div>
+                <h3>
+                  <FileText
+                    size={16}
+                    aria-hidden="true"
+                    style={{ display: 'inline', marginRight: 6, verticalAlign: '-2px', color: 'var(--brand-primary)' }}
+                  />
+                  {doc.title}
+                </h3>
+                {doc.description && (
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)', margin: 0 }}>
+                    {doc.description}
+                  </p>
                 )}
-              </div>
-              <h3>
-                <FileText
-                  size={16}
-                  aria-hidden="true"
-                  style={{ display: 'inline', marginRight: 6, verticalAlign: '-2px', color: 'var(--brand-primary)' }}
-                />
-                {doc.title}
-              </h3>
-              {doc.description && (
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)' }}>
-                  {doc.description}
-                </p>
-              )}
-              <div className="doc-card-actions">
-                {doc.is_editable_form && doc.form_template_code && (
-                  <Link
-                    to={`/editor-pdf?form=${doc.form_template_code}`}
-                    className="btn btn-primary"
-                  >
-                    <FilePenLine size={15} aria-hidden="true" />
-                    <span>Llenar</span>
-                  </Link>
-                )}
-                {doc.public_url && (
-                  <>
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={() => setPreviewDoc(doc)}
+                <div className="doc-card-actions">
+                  {doc.is_editable_form && doc.form_template_code && (
+                    <Link
+                      to={`/editor-pdf?form=${doc.form_template_code}`}
+                      className="btn btn-primary"
                     >
-                      <Eye size={15} aria-hidden="true" />
-                      <span>Ver</span>
-                    </button>
-                    <a
-                      href={doc.public_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-ghost"
-                    >
-                      <Download size={15} aria-hidden="true" />
-                      <span>Descargar</span>
-                    </a>
-                  </>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="surface-card" style={{ marginTop: 'var(--space-7)', display: 'grid', gap: 'var(--space-3)' }}>
-          <span className="eyebrow">Enlaces externos oficiales</span>
-          <h2 style={{ fontSize: 'var(--text-xl)' }}>Marco legal verificable</h2>
-          <ul className="footer-list" style={{ color: 'var(--ink-primary)' }}>
-            {VERIFIABLE_SOURCES.map((s) => (
-              <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer">
-                  {s.label}{' '}
-                  <ExternalLink size={13} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'middle' }} />
-                </a>
-              </li>
+                      <FilePenLine size={15} aria-hidden="true" />
+                      <span>Llenar</span>
+                    </Link>
+                  )}
+                  {doc.public_url && (
+                    <>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => setPreviewDoc(doc)}
+                      >
+                        <Eye size={15} aria-hidden="true" />
+                        <span>Ver</span>
+                      </button>
+                      <a
+                        href={doc.public_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-ghost"
+                      >
+                        <Download size={15} aria-hidden="true" />
+                        <span>Descargar</span>
+                      </a>
+                    </>
+                  )}
+                </div>
+              </article>
             ))}
-          </ul>
+          </div>
+        )}
+
+        <div className="v16-sources-block">
+          <div className="section-header" style={{ marginBottom: '1.2rem' }}>
+            <span className="eyebrow">Enlaces externos oficiales</span>
+            <h2 className="section-title">Marco legal verificable</h2>
+          </div>
+          <div className="v16-sources-grid">
+            {VERIFIABLE_SOURCES.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="v16-source-card"
+              >
+                <span className="v16-source-icon" aria-hidden="true">
+                  <BookOpen size={17} />
+                </span>
+                <div>
+                  <strong>{s.label}</strong>
+                  <span>Abrir fuente oficial</span>
+                </div>
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -256,7 +319,17 @@ export function BibliotecaPage() {
                   {previewDoc.title}
                 </h2>
               </div>
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {previewDoc.is_editable_form && previewDoc.form_template_code && (
+                  <Link
+                    to={`/editor-pdf?form=${previewDoc.form_template_code}`}
+                    className="btn btn-primary"
+                    onClick={() => setPreviewDoc(null)}
+                  >
+                    <FilePenLine size={15} aria-hidden="true" />
+                    <span>Llenar en Editor</span>
+                  </Link>
+                )}
                 <a
                   href={previewDoc.public_url}
                   target="_blank"

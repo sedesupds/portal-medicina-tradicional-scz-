@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Secciones v16 — RUMETRAB, Biblioteca y Comunidad
+   Identidad luminosa unificada · Líneas finas Tajibo · Cero !important
+   ========================================================================== */
+
+.v16-gold-card {
+  border-top: 2px solid color-mix(in srgb, var(--brand-ochre) 42%, transparent);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.v16-gold-card:hover {
+  border-top-color: var(--brand-ochre);
+}
+
+/* RUMETRAB: Selector interactivo de 4 categorías */
+.v16-rum-guide-wrap {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.v16-cat-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.v16-cat-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.v16-cat-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.v16-cat-tab.is-active {
+  background: var(--brand-deep);
+  border-color: var(--brand-ochre);
+  color: #ffffff;
+}
+
+.v16-cat-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  border-radius: 1.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid color-mix(in srgb, var(--brand-ochre) 52%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.v16-cat-panel > div {
+  flex: 1 1 22rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.v16-cat-panel h2 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.v16-cat-panel p {
+  margin: 0;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.v16-cat-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin-top: 0.25rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  background: var(--bg-mint);
+  color: var(--brand-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.v16-ready-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.95rem;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.v16-free-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--brand-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Biblioteca: Tarjetas de fuentes oficiales verificables */
+.v16-sources-block {
+  margin-top: clamp(2.5rem, 5vw, 3.8rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.v16-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(21.5rem, 1fr));
+  gap: 0.95rem;
+}
+
+.doc-size-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.v16-source-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid color-mix(in srgb, var(--brand-ochre) 38%, transparent);
+  text-decoration: none;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.v16-source-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.v16-source-icon {
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--bg-mint);
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.v16-source-card > div {
+  flex: 1;
+  display: grid;
+  gap: 0.14rem;
+  min-inline-size: 0;
+}
+
+.v16-source-card strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.v16-source-card > div span {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Comunidad: Jump pills en cabecera y buscador instantáneo de FAQ */
+.v16-jump-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.v16-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.44rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--brand-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.v16-jump-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-primary);
+}
+
+.v16-faq-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-block: 0.9rem 0.5rem;
+}
+
+.v16-faq-search svg {
+  position: absolute;
+  inset-inline-start: 0.9rem;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.v16-faq-search input {
+  inline-size: 100%;
+  padding: 0.7rem 0.95rem 0.7rem 2.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+}
+
+.v16-faq-search input:focus {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .v16-cat-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .v16-cat-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
