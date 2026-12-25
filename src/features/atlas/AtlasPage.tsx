@@ -25,7 +25,6 @@ import { type AtlasRegionId } from '../../data/atlas';
 import { ATLAS_SENSORY, type AtlasPostcard } from '../../data/atlasExperience';
 import { ambientSoundscape } from '../../lib/ambientAudio';
 import { useLivePortalData } from '../../lib/realtimeCms';
-import { AltitudeProfileChart } from './AltitudeProfileChart';
 import { AtlasMiniLocator } from './AtlasMiniLocator';
 import { HorizonRevealLens } from './HorizonRevealLens';
 import { SantaCruzMap } from './SantaCruzMap';
@@ -353,13 +352,6 @@ export function AtlasPage() {
               </button>
             </div>
           </div>
-
-          {/* Perfil topográfico interactivo del gradiente cruceño (250 m → 1.950 m) */}
-          <AltitudeProfileChart
-            activeRegionId={activeId}
-            onSelect={(id) => jumpTo(id, true)}
-            variant="dark"
-          />
 
           {/* 4 portales fotográficos para elegir por dónde empezar el recorrido */}
           <nav className="ajx-portal-strip" aria-label="Saltar a un horizonte de Santa Cruz">

@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { ATLAS_SENSORY } from '../data/atlasExperience';
 import { useLivePortalData } from '../lib/realtimeCms';
-import { AltitudeProfileChart } from '../features/atlas/AltitudeProfileChart';
 import { SantaCruzMap } from '../features/atlas/SantaCruzMap';
 import { NetworksPreviewWidget } from '../components/NetworksPreviewWidget';
 
@@ -491,14 +490,6 @@ export function HomePage() {
                 );
               })}
             </div>
-          </div>
-
-          <div className="v15-home-alt-wrap">
-            <AltitudeProfileChart
-              activeRegionId={activeRegion.id}
-              onSelect={(id) => setActiveRegionId(id)}
-              variant="light"
-            />
           </div>
 
           <div className="v10-theater" role="tabpanel">
