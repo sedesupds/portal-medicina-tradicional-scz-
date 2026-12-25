@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-BO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('sedes_color_scheme');
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (s === 'light' || s === 'dark') {
+          m.setAttribute('content', s);
+        } else if (s === 'system') {
+          m.setAttribute('content', 'light dark');
+        } else {
+          m.setAttribute('content', 'light');
+        }
+      } catch (e) {}
+    </script>
+
+    <title>Área de Medicina Tradicional | SEDES Santa Cruz</title>
+    <meta
+      name="description"
+      content="Portal institucional del Área de Medicina Tradicional – SEDES Santa Cruz: requisitos RUMETRAB, Ley N.º 459, Atlas Bio-Cultural, Herbario Digital y Editor PDF oficial."
+    />
+    <meta name="theme-color" content="#007A3D" />
+    <meta name="application-name" content="Medicina Tradicional · SEDES Santa Cruz" />
+    <link rel="canonical" href="https://medtradicionalscz.netlify.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_BO" />
+    <meta property="og:site_name" content="Área de Medicina Tradicional | SEDES Santa Cruz" />
+    <meta property="og:title" content="Área de Medicina Tradicional | SEDES Santa Cruz" />
+    <meta
+      property="og:description"
+      content="Requisitos RUMETRAB, normativa Ley N.º 459, Atlas Bio-Cultural de Santa Cruz, Herbario Digital y trámites oficiales."
+    />
+    <meta property="og:image" content="/assets/images/og-share-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portal del Área de Medicina Tradicional – SEDES Santa Cruz" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Área de Medicina Tradicional | SEDES Santa Cruz" />
+    <meta
+      name="twitter:description"
+      content="Requisitos RUMETRAB, normativa Ley N.º 459, Atlas Bio-Cultural, Herbario Digital y Biblioteca Documental."
+    />
+    <meta name="twitter:image" content="/assets/images/og-share-card.png" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23046A38'/%3E%3Cpath d='M27 14h10v13h13v10H37v13H27V37H14V27h13z' fill='%23FFFFFF'/%3E%3Ccircle cx='49' cy='15' r='6' fill='%23B9832F'/%3E%3C/svg%3E"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/assets/images/icon-192.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "GovernmentOrganization",
+        "name": "Área de Medicina Tradicional – SEDES Santa Cruz",
+        "alternateName": "Área de Medicina Tradicional – SEDES Santa Cruz",
+        "description": "Plataforma digital institucional de Medicina Tradicional Ancestral e Interculturalidad del Servicio Departamental de Salud (SEDES) Santa Cruz, Bolivia.",
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Departamento de Santa Cruz, Bolivia"
+        },
+        "parentOrganization": {
+          "@type": "GovernmentOrganization",
+          "name": "Servicio Departamental de Salud (SEDES) Santa Cruz"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

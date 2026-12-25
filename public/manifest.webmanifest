@@ -1,0 +1,27 @@
+{
+  "name": "Área de Medicina Tradicional | UPS SEDES Santa Cruz",
+  "short_name": "Medicina SCZ",
+  "description": "Portal oficial del Área de Medicina Tradicional – UPS SEDES Santa Cruz: RUMETRAB, Ley N.º 459, Atlas Bio-Cultural, Herbario Digital y Biblioteca.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F2EA",
+  "theme_color": "#046A38",
+  "lang": "es-BO",
+  "categories": ["government", "health", "education"],
+  "icons": [
+    {
+      "src": "/assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

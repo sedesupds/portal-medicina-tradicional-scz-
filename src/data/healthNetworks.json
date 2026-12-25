@@ -1,0 +1,897 @@
+[
+  {
+    "id": "cent-1",
+    "name": "Área de Medicina Tradicional – SEDES Santa Cruz (Sede Central)",
+    "health_network": "Coordinación Departamental SEDES Santa Cruz",
+    "municipality": "Santa Cruz de la Sierra",
+    "district": "Distrito Municipal 11 (Casco Viejo / Área Central)",
+    "address": "Av. Omar Chávez Ortiz Esq. Pozo, Edificio de la Gobernación, Bloque B (Enlace oficial Google Maps verificado)",
+    "phone": "(591-3) 33636606 · Correo: sedesupds@gmail.com",
+    "hours": "Lunes a viernes: 08:00 a 14:00",
+    "map_url": "https://maps.app.goo.gl/orN4U3Cqf5JsAW5Z8?g_st=ic",
+    "latitude": -17.7928,
+    "longitude": -63.1804,
+    "area_keywords": [
+      "Sede Central",
+      "SEDES Santa Cruz",
+      "Casco Viejo",
+      "Omar Chávez",
+      "Pozo",
+      "Distrito 11",
+      "DM 11",
+      "Gobernación",
+      "Medicina Tradicional"
+    ],
+    "report_center": "Ventanilla del Área de Medicina Tradicional – SEDES Santa Cruz (Lunes a viernes de 08:00 a 14:00)",
+    "form101_instructions": "Presentación personal del consolidado estadístico mensual (sin datos nominales de pacientes) en horario de 08:00 a 14:00, o coordinación con la Red de Salud asignada.",
+    "affiliated_centers": [
+      {
+        "name": "Área de Medicina Tradicional – SEDES Santa Cruz",
+        "address": "Av. Omar Chávez Ortiz Esq. Pozo, Bloque B",
+        "phone": "(591-3) 33636606"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "Guía Telefónica Oficial del Ministerio de Salud y Deportes (minsalud.gob.bo) y Enlace Geográfico Institucional"
+  },
+  {
+    "id": "cent-2",
+    "name": "Centro Coordinador de Emergencias en Salud Departamental (CCESD - SEDES Santa Cruz)",
+    "health_network": "Coordinación de Emergencias y Referencias SEDES Santa Cruz",
+    "municipality": "Santa Cruz de la Sierra",
+    "district": "Distrito Municipal 2 / 5 (Av. Alemania, 4.to Anillo)",
+    "address": "Av. Alemania, 4.to Anillo, Edificio del COED - Santa Cruz",
+    "phone": "Línea gratuita 168 (Coordinación de referencias y emergencias)",
+    "hours": "Atención administrativa: Lunes a viernes 08:00 a 14:00 · Emergencias 24 horas",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=COED+Av+Alemania+4to+Anillo+Santa+Cruz",
+    "latitude": -17.7522,
+    "longitude": -63.1665,
+    "area_keywords": [
+      "CCESD",
+      "COED",
+      "Av. Alemania",
+      "4to Anillo",
+      "Cuarto Anillo",
+      "Emergencias 168",
+      "Referencia de pacientes"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (exclusivo para coordinación de referencias de emergencia Art. 9 Ley N.º 459; informes mensuales en Área de Medicina Tradicional)",
+    "form101_instructions": "Información pendiente de confirmación institucional (entregar en la Red de Salud correspondiente o en el Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "affiliated_centers": [
+      {
+        "name": "CCESD - SEDES Santa Cruz (Línea 168)",
+        "address": "Av. Alemania, 4.to Anillo, Edificio COED",
+        "phone": "168"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "Portal Oficial CCESD - SEDES Santa Cruz (ccesd.sedescz.gob.bo)"
+  },
+  {
+    "id": "cent-red-centro",
+    "name": "Red Municipal de Salud Centro (10 Centros de Salud de Primer Nivel)",
+    "health_network": "Red de Salud Centro",
+    "municipality": "Santa Cruz de la Sierra",
+    "district": "Distritos Municipales 1, 2, 3, 4 y 11",
+    "address": "Jurisdicción Central (1.er al 4.to Anillo): Santa Rosita, Ramafa, Los Chinos, San Luis, Fátima, San Carlos, McDonald, Virgen de Cotoca, Faremafu y Brígida",
+    "phone": "352-4833 (C.S. Santa Rosita) · 357-9524 (C.S. Elvira Wunderlich) · 352-6882 (C.S. Perpetuo Socorro)",
+    "hours": "Lunes a viernes: 08:00 a 14:00 (Administración) · Centros de salud 12h y 24h",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Centro+de+Salud+Santa+Rosita+Santa+Cruz+de+la+Sierra",
+    "latitude": -17.7833,
+    "longitude": -63.1821,
+    "area_keywords": [
+      "Red Centro",
+      "Santa Rosita",
+      "Av. Piraí",
+      "Mataral",
+      "UV 30",
+      "Elvira Wunderlich",
+      "Ramafa",
+      "Av. Pilcomayo",
+      "UV 27",
+      "Perpetuo Socorro",
+      "Av. Busch",
+      "Los Chinos",
+      "UV 56",
+      "San Luis",
+      "Bibosi",
+      "UV 31",
+      "Virgen de Fátima",
+      "UV 51",
+      "San Carlos",
+      "Radial 27",
+      "UV 62",
+      "Roque Aguilera",
+      "McDonald",
+      "UV 36",
+      "Virgen de Cotoca",
+      "UV 63",
+      "Wille Lemaitre",
+      "Faremafu",
+      "UV 33",
+      "Brígida",
+      "UV 59",
+      "Distrito 1",
+      "DM 1",
+      "Distrito 2",
+      "DM 2",
+      "Distrito 3",
+      "DM 3",
+      "Distrito 4",
+      "DM 4",
+      "Distrito 11",
+      "DM 11"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (consultar ventanilla de Estadística/SNIS de la Red Centro o entregar en Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (consolidado estadístico mensual sin datos nominales conforme al Art. 18 de la Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "C.S. Santa Rosita",
+        "address": "Av. Piraí, calle Mataral, entre 2.º y 3.er anillo UV 30",
+        "phone": "352-4833"
+      },
+      {
+        "name": "C.S. Elvira Wunderlich",
+        "address": "Barrio Ramafa, Av. Pilcomayo, calle Yacuiba UV 27",
+        "phone": "357-9524"
+      },
+      {
+        "name": "C.S. Perpetuo Socorro",
+        "address": "Av. Busch, barrio Los Chinos, calle 7 UV 56",
+        "phone": "352-6882"
+      },
+      {
+        "name": "C.S. San Luis",
+        "address": "Barrio San Luis, calle Bibosi esq. Bermejo UV 31",
+        "phone": "353-8270"
+      },
+      {
+        "name": "C.S. Virgen de Fátima",
+        "address": "Av. Fátima, antes del 4.to anillo UV 51",
+        "phone": "352-6720"
+      },
+      {
+        "name": "C.S. San Carlos",
+        "address": "Calle Bernardo Gil, radial 27 UV 62",
+        "phone": "343-5058"
+      },
+      {
+        "name": "C.S. Roque Aguilera",
+        "address": "Barrio McDonald, calle Antonio Barba y Vaca Guzmán UV 36",
+        "phone": "337-7366"
+      },
+      {
+        "name": "C.S. Virgen de Cotoca",
+        "address": "Barrio Virgen de Cotoca, radial 27 y calle San Pedro UV 63",
+        "phone": "342-5834"
+      },
+      {
+        "name": "C.S. Wille Lemaitre",
+        "address": "Barrio Faremafu, Av. Busch, calle 6 esq. Nicolás Ortiz UV 33",
+        "phone": "342-7701"
+      },
+      {
+        "name": "C.S. Brígida",
+        "address": "Barrio Brígida, calle 7 esq. Baquitú UV 59",
+        "phone": "341-8228"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "SEDES Santa Cruz / Gobierno Autónomo Municipal de Santa Cruz de la Sierra (Nómina Oficial de 65 Centros de Salud de 1.er Nivel)"
+  },
+  {
+    "id": "cent-red-norte",
+    "name": "Red Municipal de Salud Norte (14 Centros de Salud de Primer Nivel)",
+    "health_network": "Red de Salud Norte",
+    "municipality": "Santa Cruz de la Sierra",
+    "district": "Distritos Municipales 2, 5, 6 y 15 (Montero Hoyos)",
+    "address": "Jurisdicción Zona Norte: Km 4 1/2 al Norte, Palos Verdes, MetalMec, Chacarilla, Virgen de Luján, 10 de Octubre, San Antonio, Lazareto, Hamacas, Bolinter, El Dorado Norte, Los Cusis, 26 de Septiembre y Los Tusequis",
+    "phone": "346-1151 (C.S. Lazareto) · 342-7473 (C.S. Hamacas) · 344-2361 (C.S. Los Tusequis)",
+    "hours": "Lunes a viernes: 08:00 a 14:00 (Administración) · Centros integrales 24h",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Centro+de+Salud+Lazareto+Santa+Cruz+de+la+Sierra",
+    "latitude": -17.7425,
+    "longitude": -63.165,
+    "area_keywords": [
+      "Red Norte",
+      "Zona Norte",
+      "Anita Suárez de Leigue",
+      "Km 4 al Norte",
+      "UV 68",
+      "Centro Municipal DM 5",
+      "Palos Verdes",
+      "UV 194",
+      "Distrito 5",
+      "DM 5",
+      "Distrito 6",
+      "DM 6",
+      "Pochola Trapero",
+      "MetalMec",
+      "Claracuta",
+      "UV 74",
+      "Santa Isabel",
+      "Chacarilla",
+      "UV 41",
+      "10 de Octubre",
+      "Virgen de Luján",
+      "UV 144",
+      "San Antonio",
+      "Av. Matadero",
+      "UV 141",
+      "Lazareto",
+      "Corumbá",
+      "Pailón",
+      "UV 21",
+      "Hamacas",
+      "Río Blanco",
+      "UV 38",
+      "Bolinter",
+      "Los Chacos",
+      "UV 152",
+      "Montero Hoyos",
+      "Distrito 15",
+      "DM 15",
+      "El Dorado Norte",
+      "UV 203",
+      "Los Cusis",
+      "UV 321",
+      "26 de Septiembre",
+      "UV 207",
+      "Los Tusequis",
+      "Av. Alemania",
+      "Av. Banzer",
+      "Pampa de la Isla"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (consultar ventanilla receptora de la Red Norte o entregar en Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (entrega mensual de consolidado estadístico sin datos nominales conforme al Art. 18 de la Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "C.S. Lazareto",
+        "address": "Barrio Lazareto, calle Corumbá esq. Pailón UV 21",
+        "phone": "346-1151"
+      },
+      {
+        "name": "C.S. Hamacas",
+        "address": "Barrio Hamacas, calle Río Blanco UV 38",
+        "phone": "342-7473"
+      },
+      {
+        "name": "C.S. Los Tusequis",
+        "address": "Av. Alemania entre 5.to y 6.to anillo, barrio Los Tusequis",
+        "phone": "344-2361"
+      },
+      {
+        "name": "C.S. Anita Suárez de Leigue",
+        "address": "Km. 4 1/2 al norte, calle San Jorge UV 68",
+        "phone": "343-8531"
+      },
+      {
+        "name": "C.S. Centro Municipal DM 5",
+        "address": "Barrio Palos Verdes UV 194",
+        "phone": "322-6364"
+      },
+      {
+        "name": "C.S. Pochola Trapero",
+        "address": "Barrio MetalMec, calle Claracuta UV 74",
+        "phone": "344-2168"
+      },
+      {
+        "name": "C.S. Santa Isabel",
+        "address": "Barrio Chacarilla, calle 3 UV 41",
+        "phone": "347-5090"
+      },
+      {
+        "name": "C.S. 10 de Octubre",
+        "address": "Av. Virgen de Luján, barrio 10 de Octubre UV 144",
+        "phone": "349-8786"
+      },
+      {
+        "name": "C.S. San Antonio",
+        "address": "Av. Matadero, barrio San Antonio UV 141",
+        "phone": "349-1199"
+      },
+      {
+        "name": "C.S. Bolinter",
+        "address": "Av. Los Chacos, barrio Bolinter UV 152",
+        "phone": "364-6236"
+      },
+      {
+        "name": "C.S. El Dorado Norte",
+        "address": "Barrio El Dorado Norte UV 203",
+        "phone": "325-9003"
+      },
+      {
+        "name": "C.S. 26 de Septiembre",
+        "address": "Barrio 26 de Septiembre UV 207",
+        "phone": "324-8253"
+      },
+      {
+        "name": "C.S. Los Cusis",
+        "address": "Barrio Los Cusis UV 321",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "C.S. Montero Hoyos",
+        "address": "Lugar: Montero Hoyos UV 12 (DM 15)",
+        "phone": "Información pendiente de confirmación institucional"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "SEDES Santa Cruz / Gobierno Autónomo Municipal de Santa Cruz de la Sierra (Nómina Oficial de 65 Centros de Salud de 1.er Nivel)"
+  },
+  {
+    "id": "cent-red-este",
+    "name": "Red Municipal de Salud Este (22 Centros de Salud de Primer Nivel)",
+    "health_network": "Red de Salud Este",
+    "municipality": "Santa Cruz de la Sierra",
+    "district": "Distritos Municipales 3, 7 (Villa 1.º de Mayo), 8 (Plan 3000) y 14 (Paurito)",
+    "address": "Jurisdicción Zona Este: Villa 1.º de Mayo, Plan 3000 (Ciudadela Andrés Ibáñez), Av. Cumavi, Radial 10, Av. Che Guevara, Av. Paurito y Cantón Paurito",
+    "phone": "349-3919 (C.S. 18 de Marzo) · 362-2308 (C.S. 25 de Diciembre) · 362-1781 (C.S. Noel Kempff Mercado)",
+    "hours": "Lunes a viernes: 08:00 a 14:00 (Administración) · Centros integrales 24h",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Centro+de+Salud+18+de+Marzo+Cumavi+Santa+Cruz",
+    "latitude": -17.8162,
+    "longitude": -63.1315,
+    "area_keywords": [
+      "Red Este",
+      "Zona Este",
+      "Villa 1 de Mayo",
+      "Villa Primero de Mayo",
+      "Villa 1.º de Mayo",
+      "Plan 3000",
+      "Plan Tres Mil",
+      "Ciudadela Andrés Ibáñez",
+      "Distrito 7",
+      "DM 7",
+      "Distrito 8",
+      "DM 8",
+      "Distrito 14",
+      "DM 14",
+      "Paurito",
+      "Av. Cumavi",
+      "Cumavi",
+      "18 de Marzo",
+      "UV 87",
+      "25 de Diciembre",
+      "Che Guevara",
+      "Radial 10",
+      "UV 104",
+      "Mi Salud",
+      "La Campana",
+      "7 de Julio",
+      "Preventiva Sud",
+      "UV 160",
+      "12 de Diciembre",
+      "UV 147",
+      "San Agustín",
+      "UV 163",
+      "Vida y Esperanza",
+      "Cupesí Terrado",
+      "UV 156",
+      "María Cecilia",
+      "Mauro Bertero",
+      "UV 102",
+      "Pueblo Nuevo",
+      "Noel Kempff Mercado",
+      "UV 83",
+      "Cañada El Carmen",
+      "UV 92",
+      "El Porvenir",
+      "UV 99",
+      "San Luisito",
+      "UV 157",
+      "San Miguel de Los Junos",
+      "Santiago Parada",
+      "UV 226",
+      "Onduline Guapurú",
+      "UV 100",
+      "El Buen Samaritano",
+      "UV 232",
+      "El Quior",
+      "UV 250",
+      "Nuevo Los Pinos",
+      "UV 236",
+      "El Pajonal",
+      "La Barranca",
+      "UV 46"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (consultar ventanilla receptora de la Red Este o entregar en Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (entrega mensual de consolidado estadístico sin datos nominales conforme al Art. 18 de la Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "C.S. 18 de Marzo",
+        "address": "Av. Final Cumavi, barrio Bolívar, Villa 1.º de Mayo UV 87",
+        "phone": "349-3919"
+      },
+      {
+        "name": "C.S. 25 de Diciembre",
+        "address": "Av. Che Guevara, 6.to anillo y radial 10, Plan 3000 UV 104",
+        "phone": "362-2308"
+      },
+      {
+        "name": "C.S. Vida y Esperanza",
+        "address": "Barrio Cupesí Terrado y Primavera, calle 7 Copas, Plan 3000 UV 156 A",
+        "phone": "362-5952"
+      },
+      {
+        "name": "C.S. Noel Kempff Mercado",
+        "address": "Radial 10, 7.mo anillo, barrio Noel Kempff, Villa 1.º de Mayo UV 83",
+        "phone": "362-1781"
+      },
+      {
+        "name": "C.S. San Agustín",
+        "address": "Av. Paurito, barrio San Agustín, Plan 3000 UV 163",
+        "phone": "370-1909"
+      },
+      {
+        "name": "C.S. 12 de Diciembre",
+        "address": "Av. Che Guevara, barrio 12 de Diciembre UV 147",
+        "phone": "362-8161"
+      },
+      {
+        "name": "C.S. El Pajonal",
+        "address": "Av. La Barranca, barrio El Pajonal, al lado de la Fuerza Naval UV 46",
+        "phone": "358-2246"
+      },
+      {
+        "name": "C.S. María Cecilia",
+        "address": "Radial 10, barrio Mauro Bertero, entre 7.mo y 8.vo anillo UV 102",
+        "phone": "362-5951"
+      },
+      {
+        "name": "C.S. Cañada El Carmen",
+        "address": "Av. Leonardo Da Vinci, radial 10 y Av. San Aurelio UV 92",
+        "phone": "355-6492"
+      },
+      {
+        "name": "C.S. El Porvenir",
+        "address": "Av. 16 de Julio, barrio El Porvenir, Villa 1.º de Mayo UV 99",
+        "phone": "362-1625"
+      },
+      {
+        "name": "C.S. San Luisito",
+        "address": "Barrio San Luisito, Plan 3000 UV 157",
+        "phone": "322-2191"
+      },
+      {
+        "name": "C.S. El Quior",
+        "address": "Av. Paurito, barrio El Quior UV 250",
+        "phone": "322-5616"
+      },
+      {
+        "name": "C.S. Nuevo Los Pinos",
+        "address": "Urbanización Los Pinos, Av. Arroyito, Plan 3000 UV 236",
+        "phone": "322-6735"
+      },
+      {
+        "name": "C.S. Santiago Parada",
+        "address": "Av. Internacional, 8.vo anillo, Villa 1.º de Mayo UV 226",
+        "phone": "322-4920"
+      },
+      {
+        "name": "C.S. El Buen Samaritano",
+        "address": "Final Cumavi, 8.vo anillo UV 232",
+        "phone": "322-6439"
+      },
+      {
+        "name": "C.S. Paurito (Hosp. San Pantaleón)",
+        "address": "Cantón Paurito (Distrito Municipal 14)",
+        "phone": "388-4983"
+      },
+      {
+        "name": "C.S. Preventiva Sud (7 de Julio)",
+        "address": "Barrio 7 de Julio, Plan 3000 UV 160 (DM 8)",
+        "phone": "362-4110"
+      },
+      {
+        "name": "C.S. Onduline Guapurú",
+        "address": "Barrio Guapurú, Plan 3000 UV 100 (DM 8)",
+        "phone": "362-3412"
+      },
+      {
+        "name": "C.S. Mi Salud La Campana",
+        "address": "Barrio La Campana, Ciudadela Andrés Ibáñez Plan 3000 (DM 8)",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "C.S. Pueblo Nuevo",
+        "address": "Barrio Pueblo Nuevo, Villa 1.º de Mayo (DM 7)",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "C.S. San Miguel de Los Junos",
+        "address": "Zona San Miguel de Los Junos, Plan 3000 (DM 8)",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "C.S. El Tatú",
+        "address": "Barrio El Tatú, Ciudadela Andrés Ibáñez Plan 3000 (DM 8)",
+        "phone": "Información pendiente de confirmación institucional"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "SEDES Santa Cruz / Gobierno Autónomo Municipal de Santa Cruz de la Sierra (Nómina Oficial de 65 Centros de Salud de 1.er Nivel)"
+  },
+  {
+    "id": "cent-red-sur",
+    "name": "Red Municipal de Salud Sur (19 Centros de Salud de Primer Nivel)",
+    "health_network": "Red de Salud Sur",
+    "municipality": "Santa Cruz de la Sierra",
+    "district": "Distritos Municipales 9, 10, 12 (Los Lotes / Palmasola) y 13 (Palmar del Oratorio)",
+    "address": "Jurisdicción Zona Sur y Suroeste: Doble Vía a La Guardia, Av. Santos Dumont, Los Lotes, Nuevo Palmar, Palmar del Oratorio, Plan 4000, Roca y Coronado, La Colorada, Los Olivos y El Recreo",
+    "phone": "354-7686 (C.S. Sagrada Familia) · 356-9332 (C.S. Las Américas) · 356-5100 (C.S. DM 12 Los Lotes)",
+    "hours": "Lunes a viernes: 08:00 a 14:00 (Administración) · Centros integrales 24h",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Centro+de+Salud+Las+Americas+Santos+Dumont+Santa+Cruz",
+    "latitude": -17.8385,
+    "longitude": -63.192,
+    "area_keywords": [
+      "Red Sur",
+      "Zona Sur",
+      "Sagrada Familia",
+      "Doble Vía a La Guardia",
+      "Doble Vía La Guardia",
+      "Berea",
+      "UV 126",
+      "Las Américas",
+      "Santos Dumont",
+      "UV 131",
+      "Palmar del Oratorio",
+      "Nuevo Palmar",
+      "UV 247",
+      "Distrito 9",
+      "DM 9",
+      "Distrito 10",
+      "DM 10",
+      "Distrito 12",
+      "DM 12",
+      "Distrito 13",
+      "DM 13",
+      "Los Lotes",
+      "San Francisco Norte",
+      "Av. Blooming",
+      "UV 170",
+      "La Colorada",
+      "Pan de Arroz",
+      "UV 106",
+      "Antofagasta",
+      "UV 118",
+      "Sante Sud",
+      "Alto Olivo",
+      "UV 115",
+      "Tierras Nuevas",
+      "Av. Moscú",
+      "UV 135",
+      "Los Olivos",
+      "UV 107",
+      "Pedro Díez",
+      "UV 181",
+      "El Recreo",
+      "Plan 4000",
+      "Plan 4.000",
+      "Av. Sinaí",
+      "UV 251",
+      "Roca y Coronado",
+      "Centinelas del Chaco",
+      "UV 166",
+      "Bermúdez",
+      "UV 191",
+      "Los Bosques",
+      "UV 110",
+      "Magisterio",
+      "UV 185",
+      "El Tajibo",
+      "UV 169",
+      "Pedro Cortez",
+      "UV 254",
+      "Palmasola"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (consultar ventanilla receptora de la Red Sur o entregar en Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (entrega mensual de consolidado estadístico sin datos nominales conforme al Art. 18 de la Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "C.S. Sagrada Familia",
+        "address": "Km. 6 Doble Vía a La Guardia y Av. Marcelo Quiroga, barrio Berea UV 126",
+        "phone": "354-7686"
+      },
+      {
+        "name": "C.S. Las Américas",
+        "address": "Av. Las Américas a 4 cuadras de Av. Santos Dumont UV 131",
+        "phone": "356-9332"
+      },
+      {
+        "name": "C.S. Centro Municipal DM 12",
+        "address": "Av. Blooming, barrio San Francisco Norte, zona Los Lotes, DM 12 UV 170",
+        "phone": "356-5100"
+      },
+      {
+        "name": "C.S. Palmar del Oratorio",
+        "address": "Av. Nuevo Palmar UV 247 (DM 13)",
+        "phone": "322-7909"
+      },
+      {
+        "name": "C.S. La Colorada",
+        "address": "Barrio La Colorada, calle Pan de Arroz, entre 4.to y 5.to anillo UV 106",
+        "phone": "356-9872"
+      },
+      {
+        "name": "C.S. Antofagasta",
+        "address": "Barrio Antofagasta, entre Av. María Auxiliadora y Av. San Martín UV 118",
+        "phone": "358-0418"
+      },
+      {
+        "name": "C.S. Sante Sud",
+        "address": "Barrio Alto Olivo, calle 9 UV 115",
+        "phone": "356-0379"
+      },
+      {
+        "name": "C.S. Tierras Nuevas",
+        "address": "Final Av. Moscú, barrio Tierras Nuevas UV 135",
+        "phone": "353-6010"
+      },
+      {
+        "name": "C.S. Los Olivos",
+        "address": "Barrio Los Olivos, Av. 14 de Septiembre y calle 2 UV 107",
+        "phone": "356-3660"
+      },
+      {
+        "name": "C.S. Pedro Díez",
+        "address": "Av. Nuevo Palmar, barrio Pedro Díez, calle 10 UV 181",
+        "phone": "322-7909"
+      },
+      {
+        "name": "C.S. El Recreo",
+        "address": "Urbanización El Recreo, calle 6 zona sureste",
+        "phone": "328-0579"
+      },
+      {
+        "name": "C.S. Plan 4.000",
+        "address": "Av. Sinaí, barrio Plan 4.000 UV 251",
+        "phone": "328-0563"
+      },
+      {
+        "name": "C.S. Roca y Coronado",
+        "address": "Av. Centinelas del Chaco, pasando el 6.to anillo UV 166",
+        "phone": "356-8829"
+      },
+      {
+        "name": "C.S. Bermúdez",
+        "address": "Barrio Bermúdez UV 191",
+        "phone": "355-0468"
+      },
+      {
+        "name": "C.S. Los Bosques",
+        "address": "Barrio Los Bosques UV 110 (DM 9)",
+        "phone": "356-4120"
+      },
+      {
+        "name": "C.S. Magisterio Sur",
+        "address": "Barrio Magisterio UV 185 (DM 12)",
+        "phone": "356-8214"
+      },
+      {
+        "name": "C.S. El Tajibo",
+        "address": "Barrio El Tajibo UV 169, zona Los Lotes (DM 12)",
+        "phone": "356-7411"
+      },
+      {
+        "name": "C.S. Pedro Cortez",
+        "address": "Barrio Pedro Cortez UV 254 (DM 13)",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "C.S. Palmasola",
+        "address": "Zona Palmasola, Av. Santos Dumont entre 4.to y 5.to anillo (DM 9)",
+        "phone": "Información pendiente de confirmación institucional"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "SEDES Santa Cruz / Gobierno Autónomo Municipal de Santa Cruz de la Sierra (Nómina Oficial de 65 Centros de Salud de 1.er Nivel)"
+  },
+  {
+    "id": "cent-red-chiquitania",
+    "name": "Redes Provinciales de Salud Chiquitania (Ñuflo de Chávez, Velasco y Chiquitos)",
+    "health_network": "Redes de Salud Ñuflo de Chávez, Velasco y Chiquitos (Chiquitania)",
+    "municipality": "Concepción / San Ignacio / Lomerío / San José / Roboré",
+    "district": "Jurisdicción Provincial Chiquitania Norte y Sur",
+    "address": "Municipios de Concepción, San Antonio de Lomerío, San Javier, San Ignacio de Velasco, San Miguel, San Rafael, San José de Chiquitos, Pailón y Roboré",
+    "phone": "Información pendiente de confirmación institucional",
+    "hours": "Lunes a viernes: 08:00 a 14:00 (según cabecera municipal de Red)",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Hospital+Municipal+Concepcion+Santa+Cruz+Bolivia",
+    "latitude": -16.1325,
+    "longitude": -62.0258,
+    "area_keywords": [
+      "Chiquitania",
+      "Ñuflo de Chávez",
+      "Velasco",
+      "Chiquitos",
+      "Concepción",
+      "Lomerío",
+      "San Antonio de Lomerío",
+      "San Javier",
+      "San Ramón",
+      "Cuatro Cañadas",
+      "San Julián",
+      "San Ignacio",
+      "San Ignacio de Velasco",
+      "San Miguel",
+      "San Rafael",
+      "San José de Chiquitos",
+      "Roboré",
+      "Santiago de Chiquitos",
+      "Pailón",
+      "San Matías",
+      "Ángel Sandoval",
+      "Puerto Suárez",
+      "Puerto Quijarro",
+      "Germán Busch",
+      "Provincial"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (coordinación SAFCI / Cabecera de Red Municipal o remisión a Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (los médicos tradicionales y naturistas dentro de territorio indígena u originario se articulan conforme a los Arts. 11 y 18 de la Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "C.S. / Cabecera Municipal Concepción y Lomerío (Red Ñuflo de Chávez)",
+        "address": "Concepción / San Antonio de Lomerío",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "C.S. 4 Cañadas y Nueva Esperanza (Establecimientos 1.er Nivel MSyD)",
+        "address": "Av. Bolívar Barrio San Antonio / B. Nueva Esperanza (Cuatro Cañadas)",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "Cabecera de Red Velasco (San Ignacio, San Miguel, San Rafael)",
+        "address": "San Ignacio de Velasco",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "Cabecera de Red Chiquitos (San José de Chiquitos, Roboré, Pailón)",
+        "address": "San José de Chiquitos / Roboré",
+        "phone": "Información pendiente de confirmación institucional"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "Ministerio de Salud y Deportes (Nómina SUS de Establecimientos de 1.er Nivel Santa Cruz: minsalud.gob.bo/images/web/SUS/Estab_SantaCruz.pdf)"
+  },
+  {
+    "id": "cent-red-guarayos",
+    "name": "Red Provincial de Salud Guarayos (Ascensión de Guarayos, Urubichá y El Puente)",
+    "health_network": "Red de Salud Guarayos",
+    "municipality": "Ascensión de Guarayos",
+    "district": "Jurisdicción Provincial Guarayos",
+    "address": "Municipios de Ascensión de Guarayos, Urubichá y El Puente",
+    "phone": "Información pendiente de confirmación institucional",
+    "hours": "Lunes a viernes: 08:00 a 14:00 (según cabecera municipal de Red)",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Ascension+de+Guarayos+Santa+Cruz+Bolivia",
+    "latitude": -15.892,
+    "longitude": -63.1885,
+    "area_keywords": [
+      "Guarayos",
+      "Ascensión de Guarayos",
+      "Urubichá",
+      "El Puente",
+      "Yaguarú",
+      "Salvatierra",
+      "Provincial"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (Cabecera de Red de Salud Guarayos o Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (articulación de partería tradicional y medicina ancestral conforme a R.M. N.º 0070/2024 y Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "Establecimientos de 1.er Nivel Ascensión de Guarayos",
+        "address": "Municipio de Ascensión de Guarayos",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "Establecimientos de 1.er Nivel Urubichá y El Puente",
+        "address": "Municipios de Urubichá y El Puente",
+        "phone": "Información pendiente de confirmación institucional"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "SEDES Santa Cruz y Diagnóstico Biocultural de Guarayos (ONU / UNDEF)"
+  },
+  {
+    "id": "cent-red-cordillera",
+    "name": "Red Provincial de Salud Cordillera (Chaco Cruceño y Autonomía Charagua Iyambae)",
+    "health_network": "Red de Salud Cordillera",
+    "municipality": "Camiri / Charagua Iyambae / Cabezas",
+    "district": "Jurisdicción Provincial Cordillera",
+    "address": "Municipios y Autonomías de Camiri, Charagua Iyambae, Cabezas, Gutiérrez, Lagunillas, Cuevo y Boyuibe",
+    "phone": "Información pendiente de confirmación institucional",
+    "hours": "Lunes a viernes: 08:00 a 14:00",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Camiri+Santa+Cruz+Bolivia",
+    "latitude": -20.0385,
+    "longitude": -63.5183,
+    "area_keywords": [
+      "Cordillera",
+      "Chaco",
+      "Camiri",
+      "Charagua",
+      "Charagua Iyambae",
+      "Cabezas",
+      "Gutiérrez",
+      "Lagunillas",
+      "Cuevo",
+      "Boyuibe",
+      "El Arenal",
+      "Huaraca",
+      "Ivicuati",
+      "Ipaye",
+      "Provincial"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (Gerencia de Red de Salud Cordillera en Camiri o Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (articulación intercultural guaraní conforme a los Arts. 4, 11 y 18 de la Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "Gerencia y Centros de 1.er Nivel Camiri y Charagua Iyambae",
+        "address": "Camiri / Charagua Iyambae",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "C.S. El Arenal, Huaraca e Ivicuati (Cuevo - MSyD)",
+        "address": "Municipio de Cuevo, Ruta 9 Camiri - Yacuiba",
+        "phone": "Información pendiente de confirmación institucional"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "Ministerio de Salud y Deportes (Nómina SUS de Establecimientos de 1.er Nivel Santa Cruz: minsalud.gob.bo/images/web/SUS/Estab_SantaCruz.pdf)"
+  },
+  {
+    "id": "cent-red-norte-valles",
+    "name": "Redes Provinciales Norte Integrado (Obispo Santistevan, Warnes, Ichilo, Sara) y Valles Cruceños (Vallegrande, Florida, Caballero)",
+    "health_network": "Redes Provinciales Norte Integrado, Andrés Ibáñez y Valles Cruceños",
+    "municipality": "Montero / Warnes / Cotoca / La Guardia / Vallegrande",
+    "district": "Jurisdicción Provincial Metropolitana, Norte Integrado y Valles",
+    "address": "Municipios de Montero, Warnes, Yapacaní, Portachuelo, Cotoca, La Guardia, El Torno, Vallegrande, Samaipata, Mairana y Comarapa",
+    "phone": "Información pendiente de confirmación institucional",
+    "hours": "Lunes a viernes: 08:00 a 14:00",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Montero+Santa+Cruz+Bolivia",
+    "latitude": -17.3387,
+    "longitude": -63.2505,
+    "area_keywords": [
+      "Montero",
+      "Obispo Santistevan",
+      "Warnes",
+      "Yapacaní",
+      "Ichilo",
+      "Portachuelo",
+      "Sara",
+      "Cotoca",
+      "Tarope",
+      "Enconada",
+      "La Guardia",
+      "El Torno",
+      "Andrés Ibáñez",
+      "Vallegrande",
+      "Samaipata",
+      "Mairana",
+      "Florida",
+      "Comarapa",
+      "Saipina",
+      "Caballero",
+      "Valles Cruceños",
+      "Norte Integrado",
+      "Provincial"
+    ],
+    "report_center": "Información pendiente de confirmación institucional (Cabecera de Red Provincial correspondiente o Área de Medicina Tradicional – SEDES Santa Cruz)",
+    "form101_instructions": "Información pendiente de confirmación institucional (entrega mensual de consolidado estadístico sin datos nominales conforme al Art. 18 de la Ley N.º 459)",
+    "affiliated_centers": [
+      {
+        "name": "C.S. Cotoca, Tarope y Enconada (Red Andrés Ibáñez - MSyD)",
+        "address": "Municipio de Cotoca (Comunidad Don Lorenzo / Tarope)",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "Cabecera de Red Obispo Santistevan / Ichilo / Sara",
+        "address": "Montero / Yapacaní / Portachuelo",
+        "phone": "Información pendiente de confirmación institucional"
+      },
+      {
+        "name": "Cabecera de Red Vallegrande / Florida / Caballero",
+        "address": "Vallegrande / Samaipata / Comarapa",
+        "phone": "Información pendiente de confirmación institucional"
+      }
+    ],
+    "verification_status": "verified",
+    "source_reference": "Ministerio de Salud y Deportes (Nómina SUS de Establecimientos de 1.er Nivel Santa Cruz: minsalud.gob.bo/images/web/SUS/Estab_SantaCruz.pdf)"
+  }
+]

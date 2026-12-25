@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Portal SEDES Santa Cruz 3.0 — Sistema Visual Luminoso (Identidad Cruceña)
+   Verde Cruceño (#007A3D) · Blanco Luz (#FFFFFF) · Arena Chiquitana (#F7F3EA)
+   Oro Tajibo (#C89211) · Terracota Misional (#B4532A) · Modo Oscuro Opcional
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+:root {
+  /* Tipografía editorial de museo (Newsreader serif) + geométrica limpia */
+  --font-editorial:
+    'Newsreader', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-display:
+    'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', system-ui,
+    sans-serif;
+  --font-sans:
+    'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', system-ui,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Multiplicador de accesibilidad (A- / A / A+) */
+  --text-scale: 1;
+
+  --text-xs: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(0.96875rem, 0.94rem + 0.15vw, 1.03125rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-2xl: clamp(1.85rem, 1.45rem + 1.6vw, 2.75rem);
+  --text-3xl: clamp(2.35rem, 1.75rem + 2.6vw, 3.85rem);
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Contenedor y cabecera compacta */
+  --container-max: 76rem;
+  --header-height: 4.1rem;
+
+  /* Radios suaves tipo editorial contemporáneo */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  /* MODO CLARO PRINCIPAL — Porcelana, papel cálido, verde cruceño y oro Tajibo */
+  --bg-page-light: #fdfcf9;
+  --bg-surface-light: #ffffff;
+  --bg-subtle-light: #f6f3eb;
+  --bg-mint-light: #eef5ef;
+  --bg-tint-green-light: #e5f1e8;
+  --bg-header-light: rgba(253, 252, 249, 0.82);
+  --bg-footer-light: #ffffff;
+
+  --ink-primary-light: #132219;
+  --ink-secondary-light: #3f5246;
+  --ink-muted-light: #617368;
+  --ink-on-brand-light: #ffffff;
+  --ink-on-footer-light: #132219;
+  --ink-footer-muted-light: #56685d;
+
+  --border-subtle-light: rgba(19, 34, 25, 0.08);
+  --border-strong-light: rgba(19, 34, 25, 0.16);
+
+  --brand-primary-light: #007a3d;
+  --brand-primary-hover-light: #005f2f;
+  --brand-deep-light: #0a3c23;
+  --brand-accent-light: #b4532a;
+  --brand-ochre-light: #c4962c;
+  --brand-gold-hairline: rgba(196, 150, 44, 0.42);
+  --danger-light: #b91c1c;
+  --focus-ring-light: #007a3d;
+
+  /* MODO OSCURO OPCIONAL — Bosque nocturno suave (para quien lo elija en preferencias) */
+  --bg-page-dark: #0f1612;
+  --bg-surface-dark: #16211b;
+  --bg-subtle-dark: #121b16;
+  --bg-mint-dark: #12241b;
+  --bg-tint-green-dark: #143123;
+  --bg-header-dark: rgba(15, 22, 18, 0.9);
+  --bg-footer-dark: #0c120e;
+
+  --ink-primary-dark: #f0f5f1;
+  --ink-secondary-dark: #c4d3c9;
+  --ink-muted-dark: #8ea396;
+  --ink-on-brand-dark: #052616;
+  --ink-on-footer-dark: #f0f5f1;
+  --ink-footer-muted-dark: #9eb2a5;
+
+  --border-subtle-dark: rgba(240, 245, 241, 0.11);
+  --border-strong-dark: rgba(240, 245, 241, 0.22);
+
+  --brand-primary-dark: #54d88f;
+  --brand-primary-hover-dark: #75e5a7;
+  --brand-deep-dark: #0a3c24;
+  --brand-accent-dark: #e8956a;
+  --brand-ochre-dark: #ecc04e;
+  --danger-dark: #f87171;
+  --focus-ring-dark: #54d88f;
+
+  /* Fallbacks por defecto (CLARO Santa Cruz) */
+  --bg-page: var(--bg-page-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --bg-mint: var(--bg-mint-light);
+  --bg-tint-green: var(--bg-tint-green-light);
+  --bg-header: var(--bg-header-light);
+  --bg-footer: var(--bg-footer-light);
+
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-on-brand: var(--ink-on-brand-light);
+  --ink-on-footer: var(--ink-on-footer-light);
+  --ink-footer-muted: var(--ink-footer-muted-light);
+
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+
+  --brand-primary: var(--brand-primary-light);
+  --brand-primary-hover: var(--brand-primary-hover-light);
+  --brand-deep: var(--brand-deep-light);
+  --brand-accent: var(--brand-accent-light);
+  --brand-ochre: var(--brand-ochre-light);
+  --danger: var(--danger-light);
+  --focus-ring: var(--focus-ring-light);
+
+  /* Sombras direccionales multicapa (profundidad real tipo Google/Apple) */
+  --shadow-sm:
+    0 1px 2px rgba(0, 48, 24, 0.05),
+    0 4px 12px -2px rgba(0, 56, 28, 0.06);
+  --shadow-md:
+    0 2px 4px rgba(0, 48, 24, 0.04),
+    0 12px 28px -6px rgba(0, 56, 28, 0.1),
+    0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg:
+    0 4px 8px rgba(0, 48, 24, 0.05),
+    0 24px 56px -12px rgba(0, 52, 26, 0.18),
+    0 8px 20px -6px rgba(0, 0, 0, 0.06);
+  --rim-specular: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --rim-dark: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+
+  --scrollbar-track: #edf2ee;
+  --scrollbar-thumb: #9fb0a5;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--brand-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --bg-mint: var(--bg-mint-dark);
+    --bg-tint-green: var(--bg-tint-green-dark);
+    --bg-header: var(--bg-header-dark);
+    --bg-footer: var(--bg-footer-dark);
+
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-on-brand: var(--ink-on-brand-dark);
+    --ink-on-footer: var(--ink-on-footer-dark);
+    --ink-footer-muted: var(--ink-footer-muted-dark);
+
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+
+    --brand-primary: var(--brand-primary-dark);
+    --brand-primary-hover: var(--brand-primary-hover-dark);
+    --brand-deep: var(--brand-deep-dark);
+    --brand-accent: var(--brand-accent-dark);
+    --brand-ochre: var(--brand-ochre-dark);
+    --danger: var(--danger-dark);
+    --focus-ring: var(--focus-ring-dark);
+
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+
+    --scrollbar-track: #0f1612;
+    --scrollbar-thumb: #3c5044;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --bg-mint: light-dark(var(--bg-mint-light), var(--bg-mint-dark));
+    --bg-tint-green: light-dark(var(--bg-tint-green-light), var(--bg-tint-green-dark));
+    --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+    --bg-footer: light-dark(var(--bg-footer-light), var(--bg-footer-dark));
+
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-on-brand: light-dark(var(--ink-on-brand-light), var(--ink-on-brand-dark));
+    --ink-on-footer: light-dark(var(--ink-on-footer-light), var(--ink-on-footer-dark));
+    --ink-footer-muted: light-dark(var(--ink-footer-muted-light), var(--ink-footer-muted-dark));
+
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+
+    --brand-primary: light-dark(var(--brand-primary-light), var(--brand-primary-dark));
+    --brand-primary-hover: light-dark(var(--brand-primary-hover-light), var(--brand-primary-hover-dark));
+    --brand-deep: light-dark(var(--brand-deep-light), var(--brand-deep-dark));
+    --brand-accent: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
+    --brand-ochre: light-dark(var(--brand-ochre-light), var(--brand-ochre-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+
+    --scrollbar-track: light-dark(#edf2ee, #0f1612);
+    --scrollbar-thumb: light-dark(#9fb0a5, #3c5044);
+  }
+}

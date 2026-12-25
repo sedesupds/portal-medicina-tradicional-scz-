@@ -1,0 +1,50 @@
+[
+  {
+    "id": "faq-1",
+    "sort_order": 1,
+    "category": "RUMETRAB y registro",
+    "q": "¿Qué es el RUMETRAB y quiénes deben registrarse según la Ley N.º 459?",
+    "a": "El Registro Único de la Medicina Tradicional Ancestral Boliviana (RUMETRAB), creado por el Artículo 10 de la Ley N.º 459 bajo tuición del Ministerio de Salud y Deportes (operado mediante el sistema SISMET - RUMETRAB según R.M. N.º 0193/2019), acredita a médicas y médicos tradicionales, guías espirituales, parteras/os y naturistas. Conforme al Artículo 11 de la Ley N.º 459, quienes ejercen fuera de su ámbito territorial comunitario deben registrarse obligatoriamente, y quienes ejercen dentro de su territorio indígena pueden registrarse a través de sus propios mecanismos organizativos.",
+    "ref": "Artículos 10 y 11 de la Ley N.º 459; Artículos 3, 4 y 5 del D.S. N.º 2436."
+  },
+  {
+    "id": "faq-2",
+    "sort_order": 2,
+    "category": "RUMETRAB y registro",
+    "q": "¿Cuáles son los requisitos generales y el procedimiento para obtener la matrícula RUMETRAB?",
+    "a": "De acuerdo con los Artículos 3 y 5 del Decreto Supremo N.º 2436, el trámite se realiza de manera personal ante el Servicio Departamental de Salud (SEDES) presentando: 1) Nacionalidad boliviana; 2) Certificado de nacimiento; 3) Cédula de identidad; 4) Llenado del Formulario de RUMETRAB; y los requisitos específicos de acreditación según especialidad (R.M. N.º 0193/2019). Una vez emitida la matrícula nacional por el Ministerio de Salud y Deportes, se recoge en el SEDES correspondiente.",
+    "ref": "Artículos 3 y 5 del Decreto Supremo N.º 2436."
+  },
+  {
+    "id": "faq-3",
+    "sort_order": 3,
+    "category": "Informes mensuales",
+    "q": "¿Qué información debe incluirse en los informes mensuales y por qué no llevan nombres de pacientes?",
+    "a": "En cumplimiento del Artículo 18 de la Ley N.º 459 (recopilación estadística en salud) y de las normas de confidencialidad y privacidad, los informes administrativos mensuales y el Formulario 101 consolidan únicamente cantidades agregadas por tipo de atención, sexo y referencias realizadas al centro de salud. Nunca deben publicarse ni cargarse en formularios públicos historias clínicas ni datos nominales de pacientes.",
+    "ref": "Artículo 18 de la Ley N.º 459 y política de privacidad institucional."
+  },
+  {
+    "id": "faq-4",
+    "sort_order": 4,
+    "category": "Establecimientos autorizados",
+    "q": "¿Qué requisitos establece el Decreto Supremo N.º 2436 para abrir una Herboristería o un Centro de Consulta en Santa Cruz?",
+    "a": "El Artículo 13 del Decreto Supremo N.º 2436 dispone que la apertura y funcionamiento de Herboristerías y Centros de Consulta de Medicina Tradicional son autorizados por el SEDES mediante: a) Solicitud formal a la autoridad competente del SEDES; b) Presentación de la matrícula RUMETRAB del prestador; c) Plano de ubicación del establecimiento; d) Detalle de actividad y listado de mobiliario/insumos (para Centros de Consulta); y e) Cumplimiento de los requisitos técnicos específicos definidos por el SEDES para la emisión del Certificado de Autorización de Funcionamiento.",
+    "ref": "Artículos 29 y 30 de la Ley N.º 459; Artículo 13 del Decreto Supremo N.º 2436."
+  },
+  {
+    "id": "faq-5",
+    "sort_order": 5,
+    "category": "Articulación intercultural",
+    "q": "¿Cuándo debe un prestador de medicina tradicional referir un paciente a un hospital o centro de salud?",
+    "a": "El Artículo 9 numeral 10 de la Ley N.º 459 establece como deber obligatorio de todas las médicas y médicos tradicionales, guías espirituales, parteras, parteros y naturistas: «Referir a los pacientes en caso de complicaciones y riesgo a un establecimiento de salud más próximo». La medicina tradicional se articula de manera complementaria y nunca sustituye la atención médica de urgencia o emergencia.",
+    "ref": "Artículo 9 numeral 10 de la Ley N.º 459 y Guía Técnica R.M. N.º 0070/2024."
+  },
+  {
+    "id": "faq-6",
+    "sort_order": 6,
+    "category": "Informes mensuales",
+    "q": "¿Por qué no debe confundirse la cercanía geográfica a un centro de salud con la pertenencia administrativa a una Red de Salud?",
+    "a": "La ubicación física o proximidad GPS sirve para ubicar el establecimiento más cercano en caso de referencia urgente de pacientes, pero para la entrega administrativa de informes mensuales y del Formulario 101 rige exclusivamente la Red de Salud asignada por el SEDES Santa Cruz a cada distrito municipal o municipio.",
+    "ref": "Estructura de Redes de Salud del SEDES Santa Cruz y Art. 18 de la Ley N.º 459."
+  }
+]
