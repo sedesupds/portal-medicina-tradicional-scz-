@@ -9,12 +9,16 @@ import {
   FilePenLine,
   FileText,
   Image as ImageIcon,
+  Mountain,
   Pause,
   Play,
   PlayCircle,
   ShieldCheck,
+  Thermometer,
 } from 'lucide-react';
+import { ATLAS_SENSORY } from '../data/atlasExperience';
 import { useLivePortalData } from '../lib/realtimeCms';
+import { AltitudeProfileChart } from '../features/atlas/AltitudeProfileChart';
 import { SantaCruzMap } from '../features/atlas/SantaCruzMap';
 import { NetworksPreviewWidget } from '../components/NetworksPreviewWidget';
 
@@ -489,6 +493,14 @@ export function HomePage() {
             </div>
           </div>
 
+          <div className="v15-home-alt-wrap">
+            <AltitudeProfileChart
+              activeRegionId={activeRegion.id}
+              onSelect={(id) => setActiveRegionId(id)}
+              variant="light"
+            />
+          </div>
+
           <div className="v10-theater" role="tabpanel">
             {atlasRegions.map((region) => (
               <img
@@ -510,10 +522,20 @@ export function HomePage() {
                 </span>
                 <h3>{activeRegion.shortName}</h3>
                 <p>{activeRegion.subtitle}</p>
+                <div className="v15-theater-meta">
+                  <span>
+                    <Mountain size={12} aria-hidden="true" />
+                    {ATLAS_SENSORY[activeRegion.id].elevation}
+                  </span>
+                  <span>
+                    <Thermometer size={12} aria-hidden="true" />
+                    {ATLAS_SENSORY[activeRegion.id].climate}
+                  </span>
+                </div>
               </div>
-              <Link to={`/atlas?region=${activeRegion.id}`} className="v10-btn-porcelain">
-                <span>Explorar en el Atlas</span>
-                <ChevronRight size={15} aria-hidden="true" />
+              <Link to={`/atlas?region=${activeRegion.id}`} className="v15-btn-gold">
+                <span>Iniciar expedición inmersiva</span>
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>

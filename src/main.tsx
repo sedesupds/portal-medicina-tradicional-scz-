@@ -7,6 +7,7 @@ import './styles/editorial.css';
 import './styles/modules.css';
 import './styles/editorial-v10.css';
 import './styles/atlas-journey.css';
+import './styles/portal-v15.css';
 import { App } from './app/App';
 
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
