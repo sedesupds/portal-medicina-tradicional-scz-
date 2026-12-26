@@ -40,7 +40,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495048884_932uxt_03_Registro_de_Amawt_a.pdf',
     file_size: 5432178,
     form_template_code: 'PDF-USR-48884-Q2X',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: 'aefb3d14-b508-40f3-b6f0-522538ebbddd',
@@ -54,7 +54,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794494998263_e5nbml_04_Registro_de_Gui_as_Espirituales.pdf',
     file_size: 5737206,
     form_template_code: 'PDF-USR-98263-0TO',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: 'a319103f-a23b-432e-8f90-7e66b3243670',
@@ -68,7 +68,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495005234_ykevtd_05_Registro_de_Yatiri_-_Ch_amakani_-_Aysiri_-_Chaman.pdf',
     file_size: 5859173,
     form_template_code: 'PDF-USR-05234-S5K',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: '41bf50b8-30e8-414f-b83c-13b903592fd5',
@@ -82,7 +82,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495034420_6du887_06_Registro_de_Me_dicas_y_Me_dicos_Tradicionales_Ancestrales.pdf',
     file_size: 5656645,
     form_template_code: 'PDF-USR-34420-3A9',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: '136348d1-1172-4fe6-8ecc-d9b996ff2f8d',
@@ -96,7 +96,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495043962_qmdyx9_07_Registro_de_Milluri.pdf',
     file_size: 5398590,
     form_template_code: 'PDF-USR-43962-0U8',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: '02319fa9-d278-4eb1-9081-038b2f6373f4',
@@ -110,7 +110,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495019678_1d8ywr_08_Registro_de_Q_apachaquera_-_Chiflera.pdf',
     file_size: 5604612,
     form_template_code: 'PDF-USR-19678-CV0',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: 'd6c14a6f-9818-494d-9960-0d67bea5c955',
@@ -124,7 +124,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495039367_loid6i_09_Registro_de_Qulliri_-_Jampiri_-_Ipaye_-_Qhakori_-_Qhakojhuna_-_Mulliri_-_Curanderos.pdf',
     file_size: 5955879,
     form_template_code: 'PDF-USR-39367-54X',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: '198afe33-29e7-4bdd-8393-68a5c9227a09',
@@ -138,7 +138,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495029207_boze25_10_Registro_de_Partera_o_Partero_Tradicional.pdf',
     file_size: 6038030,
     form_template_code: 'PDF-USR-29207-L2L',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: 'c13a65b1-5ec3-48d5-8efd-44adf476fbef',
@@ -152,7 +152,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495053497_5ouu05_11_Registro_de_Hierbera-o__Herbolaria-o_y_Matera-o.pdf',
     file_size: 5754439,
     form_template_code: 'PDF-USR-53497-K5A',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: 'bec84339-28af-442a-b2f9-630eb80fa7da',
@@ -166,7 +166,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495024597_tj8f7f_12_Registro_de_Naturista.pdf',
     file_size: 5096810,
     form_template_code: 'PDF-USR-24597-YMR',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: '82cb428f-d1f7-4b4e-9f4f-3b1beac56097',
@@ -180,7 +180,7 @@ export const SUPABASE_REQUIREMENTS_SNAPSHOT: OfficialRequirementDoc[] = [
       'https://cjwwiaaoqoworxflddbe.supabase.co/storage/v1/object/public/portal-documents/oficiales/v1/1794495011290_bd6sps_13_RUMETRAB.pdf',
     file_size: 5192625,
     form_template_code: 'PDF-USR-11290-SM7',
-    is_editable_form: true,
+    is_editable_form: false,
   },
   {
     id: '15becf66-b9bf-4064-9ec7-59f892a7b43d',

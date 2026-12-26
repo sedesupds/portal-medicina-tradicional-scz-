@@ -6,10 +6,15 @@ const publicEnvSchema = z.object({
   VITE_SITE_URL: z.string().url().optional(),
 });
 
+const DEFAULT_SUPABASE_URL = 'https://cjwwiaaoqoworxflddbe.supabase.co';
+// Clave pública publishable de Supabase (diseñada para navegador; protegida por RLS)
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_IFExSwJpbrZF5WShNtAwTw_zm6EtOpR';
+const DEFAULT_SITE_URL = 'https://portal-medicina-tradicional-scz.sedesupds.workers.dev';
+
 const rawEnv = {
-  VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL || undefined,
-  VITE_SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY || undefined,
-  VITE_SITE_URL: import.meta.env.VITE_SITE_URL || undefined,
+  VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL,
+  VITE_SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY || DEFAULT_SUPABASE_PUBLISHABLE_KEY,
+  VITE_SITE_URL: import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL,
 };
 
 const parsed = publicEnvSchema.safeParse(rawEnv);

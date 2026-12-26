@@ -315,7 +315,7 @@ export function BibliotecaPage() {
                     </p>
                   </div>
                   <div className="ed17-archive-actions">
-                    {doc.is_editable_form && doc.form_template_code && (
+                    {doc.is_editable_form && doc.form_template_code && doc.category !== 'REQUISITOS' && (
                       <Link
                         to={`/editor-pdf?form=${doc.form_template_code}`}
                         className="btn btn-primary"
